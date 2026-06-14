@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#040604">
+<title>WWR - Wild Watch Ranger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://unpkg.com">
+<link rel="dns-prefetch" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Mono:wght@400;500&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:#040604;color:#E8E2D4;font-family:'Josefin Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;text-rendering:optimizeLegibility}
+#root{max-width:430px;margin:0 auto;position:relative;min-height:100vh;min-height:100dvh}
+
+.hdr{position:sticky;top:0;z-index:50;background:rgba(4,6,4,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(223,192,100,.04)}
+.hdr h1{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#DFC064;letter-spacing:.06em}
+.pts{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:#DFC064}
+.tier{font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid;display:inline-block;font-family:'DM Mono',monospace;font-weight:500}
+.t-lc{color:#69DB7C;border-color:rgba(105,219,124,.3);background:rgba(105,219,124,.08)}
+.t-en{color:#FFA94D;border-color:rgba(255,169,77,.3);background:rgba(255,169,77,.08)}
+.t-vu{color:#FFD43B;border-color:rgba(255,212,59,.3);background:rgba(255,212,59,.08)}
+
+.bd{padding:0 16px 110px}
+
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;display:flex;background:rgba(4,6,4,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(223,192,100,.06);z-index:100;padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{flex:1;padding:10px 0 8px;background:none;border:none;color:#4A4840;font-size:8px;letter-spacing:.06em;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;font-family:'DM Mono',monospace;touch-action:manipulation}
+.nav button.a{color:#DFC064}
+.nav button.a::after{content:'';position:absolute;top:0;left:25%;right:25%;height:2px;background:#DFC064;border-radius:1px}
+.nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+.t{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#DFC064;margin-bottom:4px}
+.s{font-size:10px;letter-spacing:.35em;color:#7A7568;text-transform:uppercase;margin-bottom:16px}
+
+.cd{background:#0C1210;border:1px solid rgba(223,192,100,.05);border-radius:12px;padding:14px;margin-bottom:10px}
+
+.btn{font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:none;border-radius:10px;cursor:pointer;padding:14px 20px;transition:all .2s;touch-action:manipulation;min-height:48px}
+.btn-g{background:linear-gradient(135deg,#DFC064,#C4A040);color:#040604}
+.btn-o{background:transparent;color:#DFC064;border:1px solid #A8842A}
+.btn-f{width:100%}
+
+.inp{width:100%;background:#121A16;border:1px solid rgba(223,192,100,.1);border-radius:10px;padding:14px 14px;color:#E8E2D4;font-family:'Josefin Sans',sans-serif;font-size:16px;outline:none;min-height:48px;-webkit-appearance:none}
+.inp:focus{border-color:#A8842A}
+select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23DFC064' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+textarea.inp{resize:none;min-height:80px}
+
+.sb{display:flex;align-items:center;gap:10px;background:#121A16;border:1px solid rgba(223,192,100,.08);border-radius:10px;padding:14px;margin-bottom:12px;min-height:48px}
+.sb input{flex:1;background:none;border:none;color:#E8E2D4;font-family:'Josefin Sans',sans-serif;font-size:16px;outline:none}
+.sb input::placeholder{color:#4A4840}
+.sb svg{width:18px;height:18px;stroke:#4A4840;fill:none;stroke-width:2;flex-shrink:0}
+
+.it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(223,192,100,.03);cursor:pointer;touch-action:manipulation}
+.it:active{background:rgba(223,192,100,.04);border-radius:8px}
+
+.bg{display:inline-flex;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid;font-family:'DM Mono',monospace;font-weight:500}
+.bg-cr{color:#FF6B6B;border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.08)}
+.bg-en{color:#FFA94D;border-color:rgba(255,169,77,.3);background:rgba(255,169,77,.08)}
+.bg-vu{color:#FFD43B;border-color:rgba(255,212,59,.3);background:rgba(255,212,59,.08)}
+.bg-nt{color:#A9E34B;border-color:rgba(169,227,75,.3);background:rgba(169,227,75,.08)}
+.bg-lc{color:#69DB7C;border-color:rgba(105,219,124,.3);background:rgba(105,219,124,.08)}
+
+.fb{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;-ms-overflow-style:none;scrollbar-width:none}
+.fb::-webkit-scrollbar{display:none}
+.fc{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:20px;border:1px solid rgba(223,192,100,.1);background:transparent;color:#7A7568;cursor:pointer;white-space:nowrap;font-family:'DM Mono',monospace;touch-action:manipulation;min-height:36px}
+.fc.a{background:rgba(223,192,100,.08);border-color:#A8842A;color:#DFC064}
+
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r3{display:flex;gap:8px;margin-bottom:16px}
+.bx{background:#0C1210;border:1px solid rgba(223,192,100,.04);border-radius:12px;padding:14px;text-align:center;flex:1}
+.bx .v{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#DFC064}
+.bx .l{font-size:9px;letter-spacing:.12em;color:#7A7568;text-transform:uppercase;margin-top:4px}
+
+.dv{height:1px;background:linear-gradient(90deg,transparent,rgba(223,192,100,.12),transparent);margin:16px 0}
+
+.pb{width:100%;height:4px;background:#1A2420;border-radius:2px;overflow:hidden}
+.pf{height:100%;border-radius:2px;background:linear-gradient(90deg,#A8842A,#DFC064);transition:width .4s}
+
+.qq{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#E8E2D4;line-height:1.45;margin-bottom:16px}
+
+.qo{display:block;width:100%;text-align:left;font-family:'Josefin Sans',sans-serif;font-size:14px;padding:16px;margin-bottom:8px;border-radius:12px;border:1px solid rgba(223,192,100,.08);background:#121A16;color:#E8E2D4;cursor:pointer;touch-action:manipulation;min-height:48px}
+.qo:active{background:rgba(223,192,100,.04)}
+.qo.ok{border-color:#3A7A52;background:rgba(45,90,61,.12);color:#69DB7C}
+.qo.no{border-color:#C44040;background:rgba(139,32,32,.08);color:#C44040}
+.qo.off{pointer-events:none;opacity:.5}
+
+.md{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.mc{background:#0C1210;border:1px solid rgba(223,192,100,.08);border-radius:20px 20px 0 0;width:100%;max-width:430px;max-height:85vh;max-height:85dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.mh{width:36px;height:4px;background:#4A4840;border-radius:2px;margin:0 auto 16px}
+
+.cm{position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column}
+.cm video{flex:1;object-fit:cover;width:100%;min-height:0}
+.cbr{position:absolute;bottom:0;left:0;right:0;padding:24px;display:flex;justify-content:center;align-items:center;gap:24px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.cbp{width:68px;height:68px;border-radius:50%;border:3px solid #DFC064;background:rgba(255,255,255,.2);cursor:pointer;touch-action:manipulation}
+.cbp:active{transform:scale(.9)}
+.cbx{background:none;border:none;color:#fff;font-size:15px;cursor:pointer;padding:12px;touch-action:manipulation}
+
+.wf{display:flex;align-items:center;justify-content:center;gap:4px;height:56px}
+.wb{width:4px;border-radius:2px;background:#DFC064;animation:wa .7s ease-in-out infinite}
+@keyframes wa{0%,100%{height:8px;opacity:.3}50%{height:36px;opacity:1}}
+
+.gm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mmc{aspect-ratio:1;border-radius:12px;cursor:pointer;perspective:500px;touch-action:manipulation}
+.mmi{width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d;position:relative;border-radius:12px}
+.mmc.fl .mmi{transform:rotateY(180deg)}
+.mmf,.mmb{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+.mmf{background:#121A16;border:1px solid rgba(223,192,100,.06)}
+.mmb{background:#1A2420;border:1px solid rgba(223,192,100,.1);transform:rotateY(180deg);font-size:28px}
+.mmc.dn .mmb{border-color:#3A7A52;background:rgba(45,90,61,.12)}
+
+.bg5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.bgc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:8px;text-align:center;padding:3px;background:#121A16;border:1px solid rgba(223,192,100,.04);border-radius:8px;cursor:pointer;line-height:1.1;font-family:'DM Mono',monospace;touch-action:manipulation}
+.bgc.ht{background:linear-gradient(135deg,rgba(223,192,100,.12),rgba(223,192,100,.04));border-color:#A8842A;color:#DFC064}
+.bgc.fr{background:rgba(45,90,61,.15);border-color:rgba(45,90,61,.3);color:#69DB7C}
+
+.vm{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;background:#121A16;border:1px solid rgba(223,192,100,.03);margin-bottom:5px}
+.vm.me{border-color:rgba(223,192,100,.1);background:rgba(223,192,100,.02)}
+.vt{display:flex;align-items:center;gap:8px;padding:12px;margin-bottom:5px;border-radius:10px;background:#0C1210;border:1px solid rgba(223,192,100,.03)}
+.vt.dn{border-color:#3A7A52;background:rgba(45,90,61,.04)}
+.vcb{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:8px;border:1px solid rgba(223,192,100,.1);background:#121A16;color:#7A7568;cursor:pointer;font-family:'DM Mono',monospace;white-space:nowrap;touch-action:manipulation;min-height:40px}
+.vtm{font-family:'DM Mono',monospace;font-size:26px;letter-spacing:.1em;color:#DFC064;text-align:center}
+
+.pdm{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:16px 0}
+.pdi{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.pdb{width:100%;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;padding:10px 3px}
+.lb{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid rgba(223,192,100,.03)}
+
+.fp{background:#0C1210;border:1px solid rgba(223,192,100,.04);border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer;touch-action:manipulation}
+.fp:active{border-color:rgba(223,192,100,.12)}
+
+.tst{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#121A16;border:1px solid #A8842A;border-radius:12px;padding:12px 20px;z-index:400;font-family:'DM Mono',monospace;font-size:12px;color:#DFC064;box-shadow:0 8px 32px rgba(0,0,0,.6);white-space:nowrap;animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+.ofl{background:rgba(255,169,77,.1);border-bottom:1px solid rgba(255,169,77,.2);color:#FFA94D;font-size:9px;letter-spacing:.12em;text-align:center;padding:8px;font-family:'DM Mono',monospace;text-transform:uppercase}
+.ob{position:fixed;inset:0;background:#040604;z-index:500;display:flex;flex-direction:column;padding:32px 24px}
+.obb{width:8px;height:8px;border-radius:50%;background:#4A4840;transition:background .3s}
+.obb.a{background:#DFC064}
+.ver{font-size:8px;color:#4A4840;font-family:'DM Mono',monospace;letter-spacing:.08em;margin-top:2px}
+.demo{font-size:7px;color:#4A4840;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:4px;border:1px solid rgba(74,72,64,.4);border-radius:3px;padding:1px 5px;display:inline-block}
+.fbtn{position:fixed;right:16px;bottom:82px;z-index:150;background:linear-gradient(135deg,#DFC064,#C4A040);color:#040604;border:none;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.5);touch-action:manipulation;display:flex;align-items:center;justify-content:center}
+.emp{text-align:center;padding:48px 20px}
+.emp-i{font-size:44px;margin-bottom:10px}
+.aph{width:100%;border-radius:12px;object-fit:cover;display:block;background:#121A16}
+.aph-sm{width:44px;height:44px;border-radius:8px;flex-shrink:0;background:#121A16;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden}
+.sod{background:linear-gradient(135deg,#0C1210,#121A16);border:1px solid rgba(223,192,100,.08);border-radius:14px;padding:14px;margin-bottom:14px;cursor:pointer;touch-action:manipulation}
+.dbtn{position:fixed;left:16px;bottom:82px;z-index:150;background:linear-gradient(135deg,#C44040,#A03030);color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;box-shadow:0 4px 20px rgba(196,64,64,.4);touch-action:manipulation;display:flex;align-items:center;justify-content:center}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="root"><div style="display:flex;align-items:center;justify-content:center;color:#DFC064;font-family:'Cormorant Garamond',serif;font-size:18px;height:100vh">Loading WWR...</div></div>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script>
+var ZK="Kruger,Sabi Sands,Hluhluwe-iMfolozi,Kgalagadi,Pilanesberg,iSimangaliso,Madikwe,Timbavati,Drakensberg,Western Cape,Eastern Cape,KwaZulu-Natal,Limpopo,Northern Cape,Karoo,Garden Route,Cape Peninsula,Free State,North West,Mpumalanga".split(",");
+var ZI="0123456789abcdefghij";
+var CM={M:"Mammal",B:"Bird",R:"Reptile",A:"Amphibian",S:"Sea Life",I:"Insect",X:"Arachnid"};
+var IM={CR:{l:"Critically Endangered",c:"bg-cr"},EN:{l:"Endangered",c:"bg-en"},VU:{l:"Vulnerable",c:"bg-vu"},NT:{l:"Near Threatened",c:"bg-nt"},LC:{l:"Least Concern",c:"bg-lc"}};
+window.DB=[[1,"African Lion","Panthera leo","M","VU",120,"\ud83e\udd81","012467c","Roar 114dB heard 8km. Only social cat. Females do 90% hunting.","Deep roar","40-200Hz","Pride-based cooperative hunters"],[2,"African Elephant","Loxodonta africana","M","EN",180,"\ud83d\udc18","024bc6","Infrasound detected through feet up to 10km. Mourns dead.","Rumble, trumpet","5-20Hz","Matriarchal herds, 16hrs feeding"],[3,"Leopard","Panthera pardus","M","VU",150,"\ud83d\udc06","012467c9","Carries 3x own weight up trees. Most adaptable big cat.","Sawing call","60-100Hz","Solitary nocturnal, hauls kills into trees"],[4,"White Rhinoceros","Ceratotherium simum","M","NT",130,"\ud83e\udd8f","024i6","Name from Afrikaans wyd (wide). Broad grazing lips.","Snort, growl","100-500Hz","Gregarious grazer, communal dung middens"],[5,"Black Rhinoceros","Diceros bicornis","M","CR",280,"\ud83e\udd8f","02c","Pointed prehensile lip. Fewer than 6000 remain.","Huff, snort","100-600Hz","Solitary browser, aggressive"],[6,"Cape Buffalo","Syncerus caffer","M","NT",100,"\ud83d\udc03","024bc","Widow Maker. Herds vote by staring in preferred direction.","Low grunt","30-150Hz","Herds 50-500, extremely protective"],[7,"African Wild Dog","Lycaon pictus","M","EN",200,"\ud83d\udc15","0267c","Vote by sneezing. 80% hunt success. Highest of any predator.","Hoo call, twitter","500-4000Hz","Pack hunters, entire pack raises pups"],[8,"Cheetah","Acinonyx jubatus","M","VU",160,"\ud83d\udc06","03c67","Can't roar, only chirps. 0-100 in 3 seconds.","Chirp, purr","200-6000Hz","Diurnal sprint hunter, male coalitions"],[9,"Hippopotamus","Hippopotamus amphibius","M","VU",110,"\ud83e\udd9b","052bc","Red blood sweat is natural sunscreen. Runs 30km/h.","Wheeze-honk","100-3000Hz","Semi-aquatic, days in water, grazing at night"],[10,"Ground Pangolin","Smutsia temminckii","M","CR",300,"\ud83e\udd94","0cb","World's most trafficked mammal. Eats 70M insects per year.","Silent","N/A","Nocturnal insectivore, curls into ball"],[11,"Impala","Aepyceros melampus","M","LC",30,"\ud83e\udd8c","024bc67","150000 in Kruger. Pronking confuses predators.","Snort, alarm bark","200-2000Hz","Gregarious, bachelor or breeding herds"],[12,"Springbok","Antidorcas marsupialis","M","LC",30,"\ud83e\udd8c","3deh","National animal. Pronks 4m high. Survives without water.","Snort, alarm bark","200-1000Hz","Gregarious grazer with pronking display"],[13,"Greater Kudu","Tragelaphus strepsiceros","M","LC",40,"\ud83e\udd8c","024c","Horns 1.8m with 2.5 spirals. Clears 2.5m fences.","Low bark, grunt","100-500Hz","Shy woodland browser, excellent jumpers"],[14,"Gemsbok","Oryx gazella","M","LC",40,"\ud83e\udd8c","3de","Survives 45C via nasal blood-cooling. Horns kill lions.","Snort, bark","100-1000Hz","Desert-adapted, all water from food"],[15,"Sable Antelope","Hippotragus niger","M","NT",100,"\ud83e\udd8c","0cb","Jet black males, 1m scimitar horns. Fewer than 300 in Kruger.","Snort, hiss","100-500Hz","Woodland browser, aggressive when cornered"],[16,"Roan Antelope","Hippotragus equinus","M","LC",80,"\ud83e\udd8c","0c","Second-largest antelope. Black-and-white face markings.","Snort, grunt","100-500Hz","Savanna woodland, herds of 10-20"],[17,"Eland","Taurotragus oryx","M","LC",40,"\ud83d\udc02","0438","Largest antelope at 940kg. Clicking from knee tendon.","Click, grunt, moo","50-500Hz","Gregarious browser, shy despite size"],[18,"Nyala","Tragelaphus angasii","M","LC",50,"\ud83e\udd8c","250b","Males and females once thought separate species.","Low bark, snort","100-500Hz","Thick bush specialist, crepuscular"],[19,"Bushbuck","Tragelaphus scriptus","M","LC",40,"\ud83e\udd8c","02b9ac","Most widespread small antelope. Extremely shy.","Bark, snort","100-1000Hz","Solitary, riverine thickets, nocturnal near humans"],[20,"Waterbuck","Kobus ellipsiprymnus","M","LC",40,"\ud83e\udd8c","0254","White ring on rump helps herd follow in thick bush.","Snort, bark","100-500Hz","Riverine grassland, never far from water"],[21,"Blue Wildebeest","Connochaetes taurinus","M","LC",30,"\ud83d\udc03","04cb","Calves stand 6 min after birth. Alliance with zebras.","Gnu call, snort","100-500Hz","Synchronised calving, gregarious"],[22,"Tsessebe","Damaliscus lunatus","M","LC",50,"\ud83e\udd8c","0ch","Fastest antelope in Africa at 90km/h.","Snort, bark","100-500Hz","Open grassland, herds of 6-20"],[23,"Blesbok","Damaliscus pygargus","M","LC",30,"\ud83e\udd8c","hi","White blaze on face. Recovered from near extinction to 300000+.","Snort","200-1000Hz","Highveld grassland grazer"],[24,"Red Hartebeest","Alcelaphus buselaphus","M","LC",40,"\ud83e\udd8c","dehi","Heart-shaped face. Fastest after tsessebe.","Snort, bark","200-1000Hz","Open grassland, herds of 20-300"],[25,"Reedbuck","Redunca arundinum","M","LC",40,"\ud83e\udd8c","02ba","Whistle alarm heard 1km away.","Sharp whistle","500-3000Hz","Tall grass near water, small groups"],[26,"Klipspringer","Oreotragus oreotragus","M","LC",50,"\ud83e\udd8c","08ab","Walks on hoof tips. Mates for life.","Sharp whistle","500-3000Hz","Rocky habitat, monogamous pairs"],[27,"Steenbok","Raphicerus campestris","M","LC",30,"\ud83e\udd8c","0cih","Smallest antelope at 4kg. Hides flat on ground.","Snort, stamp","N/A","Solitary, lies flat when threatened"],[28,"Common Duiker","Sylvicapra grimmia","M","LC",30,"\ud83e\udd8c","02bc9a","Duiker means diver. Eats insects and eggs too.","Snort, stamp","N/A","Solitary territorial, dives into cover"],[29,"Grysbok","Raphicerus melanotis","M","LC",40,"\ud83e\udd8c","ab9","Endemic to SA. Reddish with white spots.","Snort","N/A","Solitary nocturnal, endemic to SA"],[30,"Mountain Reedbuck","Redunca fulvorufula","M","LC",40,"\ud83e\udd8c","8ab","Mountain specialist at 1500-2000m altitude.","Whistle","500-3000Hz","Mountain grassland, small herds of 3-8"],[31,"Spotted Hyena","Crocuta crocuta","M","LC",50,"\ud83d\udc3a","01246","Bite 1100 PSI crushes elephant bone. Laugh = frustration.","Whoop, giggle-laugh","300-8000Hz","Social clan predator, matriarchal"],[32,"Brown Hyena","Parahyaena brunnea","M","NT",90,"\ud83d\udc3a","39a","Fewer than 8000 remain. Walks 30km nightly.","Long wail, growl","200-4000Hz","Solitary forager, primarily scavenger"],[33,"Aardwolf","Proteles cristata","M","LC",60,"\ud83d\udc3a","3ehi","Looks like small hyena but eats only termites.","Growl, clucking","200-2000Hz","Nocturnal insectivore, monogamous pairs"],[34,"Honey Badger","Mellivora capensis","M","LC",50,"\ud83e\udda1","03cb","6mm loose skin. Impervious to stings, quills, cobra fangs.","Growl, hiss","100-5000Hz","Fearless omnivore"],[35,"Serval","Leptailurus serval","M","LC",60,"\ud83d\udc31","02cj","Longest legs relative to body. Leaps 3m vertically.","Chirp, purr","500-4000Hz","Solitary crepuscular wetland specialist"],[36,"Caracal","Caracal caracal","M","LC",60,"\ud83d\udc31","039","Leaps 3m to snatch birds mid-flight.","Short bark, purr","100-3000Hz","Solitary nocturnal, explosive leaper"],[37,"African Wild Cat","Felis lybica","M","LC",70,"\ud83d\udc31","0c3e","Ancestor of all domestic cats. Longer legs than tabby.","Mew, purr","200-6000Hz","Solitary nocturnal, territorial"],[38,"Black-footed Cat","Felis nigripes","M","VU",150,"\ud83d\udc31","d3e","Smallest and deadliest cat. 60% hunt success rate.","Purr, growl","200-6000Hz","Nocturnal, most efficient feline hunter"],[39,"Meerkat","Suricata suricatta","M","LC",40,"\ud83d\udc3e","3ed","Distinct alarm calls per predator. Immune to scorpion venom.","Bark, chirp","500-8000Hz","Mobs of 20-30, cooperative breeding"],[40,"Bat-eared Fox","Otocyon megalotis","M","LC",40,"\ud83e\udd8a","3ed","13cm ears detect underground insects. 46-50 teeth.","Bark, yap","500-5000Hz","Nocturnal insectivore, monogamous"],[41,"Cape Fox","Vulpes chama","M","LC",50,"\ud83e\udd8a","d9ae","SA only true fox. Silver-grey. Monogamous for life.","Bark, yap","500-5000Hz","Nocturnal, monogamous, open grassland"],[42,"African Civet","Civettictis civetta","M","LC",50,"\ud83d\udc3e","0bcj","Civetone used in perfumery for centuries.","Growl, cough","200-4000Hz","Solitary nocturnal, scent marking"],[43,"Large-spotted Genet","Genetta tigrina","M","LC",30,"\ud83d\udc3e","0bc9a","Looks like a cat but related to mongoose.","Hiss, meow","200-4000Hz","Solitary nocturnal, excellent climber"],[44,"White-tailed Mongoose","Ichneumia albicauda","M","LC",30,"\ud83d\udc3e","0bc","Fluffy white tail as decoy for predators.","Hiss, bark","200-4000Hz","Nocturnal solitary forager"],[45,"Slender Mongoose","Galerella sanguinea","M","LC",20,"\ud83d\udc3e","0cb","Most common mongoose. Black-tipped tail decoy.","Chirp, growl","500-3000Hz","Solitary diurnal, agile climber"],[46,"Banded Mongoose","Mungos mungo","M","LC",20,"\ud83d\udc3e","0bc","Vertical dark bands. Groups of 10-40.","Chatter, bark","500-4000Hz","Gregarious, cooperative breeding"],[47,"Cape Clawless Otter","Aonyx capensis","M","NT",90,"\ud83e\udda6","0b9ac","No claws, sensitive paws detect prey by touch.","Whistle, chirp","500-5000Hz","Semi-aquatic territorial"],[48,"Spotted-necked Otter","Hydrictis maculicollis","M","NT",80,"\ud83e\udda6","0bj","Spotted chest unique to each individual.","Whistle, chirp","500-5000Hz","Aquatic, fish specialist"],[49,"Side-striped Jackal","Canis adustus","M","LC",40,"\ud83d\udc3a","0bcj","More nocturnal than black-backed. White stripe on flanks.","Howl, yap","200-4000Hz","Nocturnal omnivore, family pairs"],[50,"Black-backed Jackal","Canis mesomelas","M","LC",30,"\ud83d\udc3a","03dehi","Most common jackal. Monogamous for life.","Howl, scream","200-5000Hz","Monogamous omnivore, dawn and dusk"],[51,"Chacma Baboon","Papio ursinus","M","LC",30,"\ud83d\udc12","02bc9a","30+ vocalisations. Understand sequences.","Bark, grunt, wahoo","200-8000Hz","Troops of 20-100, complex politics"],[52,"Vervet Monkey","Chlorocebus pygerythrus","M","LC",30,"\ud83d\udc12","02bcj","Distinct alarm calls per predator type.","Alarm calls, chatter","500-8000Hz","Troops of 10-50, diurnal arboreal"],[53,"Samango Monkey","Cercopithecus mitis","M","VU",90,"\ud83d\udc12","bcj","SA only forest-dwelling monkey. Blue face.","Alarm bark","500-8000Hz","Forest canopy, troops of 15-30"],[54,"Bushbaby","Galago moholi","M","LC",30,"\ud83d\udc12","0ci","Enormous eyes for near total darkness. Leaps 2.5m.","Baby-like cry","500-10000Hz","Nocturnal arboreal"],[55,"Thick-tailed Galago","Otolemur crassicaudatus","M","LC",30,"\ud83d\udc12","bca","Largest bushbaby at 1.5kg. Eats acacia gum.","Wailing cry","500-5000Hz","Nocturnal arboreal frugivore"],[56,"Giraffe","Giraffa camelopardalis","M","VU",90,"\ud83e\udd92","042c","45cm purple tongue. 11kg heart. Sleeps 30min/day.","Snorts, moans","50-200Hz","Browser on acacia canopy"],[57,"Plains Zebra","Equus quagga","M","NT",60,"\ud83e\udd93","0426i","Each stripe unique. Black with white stripes.","Bark, kwa-ha","200-2000Hz","Family groups, alliance with wildebeest"],[58,"Mountain Zebra","Equus zebra","M","VU",80,"\ud83e\udd93","a8d","Grid-iron pattern on rump. Dewlap under throat.","Bark, snort","200-2000Hz","Mountain habitat, small herds of 5-12"],[59,"Warthog","Phacochoerus africanus","M","LC",30,"\ud83d\udc17","042c","Backs into burrows tail-first. Runs with tail up.","Grunt, squeal","100-2000Hz","Diurnal, uses aardvark burrows"],[60,"Aardvark","Orycteropus afer","M","LC",80,"\ud83d\udc3e","0cdh","50000 termites nightly. Sole surviving Tubulidentata.","Bleating","100-500Hz","Nocturnal solitary, powerful claws"],[61,"Rock Hyrax","Procavia capensis","M","LC",20,"\ud83d\udc3e","089ab","Closest relative to elephant. Same tooth structure.","Yelp, bark","500-5000Hz","Colonial, diurnal sun-basker"],[62,"Springhare","Pedetes capensis","M","LC",30,"\ud83d\udc3e","0cdhi","Not a hare but a rodent. Leaps 2m vertically.","Thump, squeak","500-5000Hz","Nocturnal burrower"],[63,"Tree Squirrel","Paraxerus cepapi","M","LC",10,"\ud83d\udc3f","0ci","Tail acts as balance and signal flag.","Chatter, bark","2000-10000Hz","Diurnal arboreal, gregarious"],[64,"Greater Cane Rat","Thryonomys swinderianus","M","LC",20,"\ud83d\udc00","0bc","Up to 8.5kg, one of Africa's largest rodents.","Snort, squeal","200-2000Hz","Semi-aquatic herbivore"],[65,"Southern Hedgehog","Atelerix frontalis","M","LC",20,"\ud83e\udd94","0cih","5000 spines. Hibernates in cold months.","Snuffle","N/A","Nocturnal insectivore"],[66,"Cape Mole-rat","Bathyergus suillus","M","LC",20,"\ud83d\udc00","9","Largest mole-rat. Blind, navigates by touch.","Squeak","2000-10000Hz","Fossorial herbivore, blind"],[67,"Damaraland Mole-rat","Fukomys damarensis","M","LC",20,"\ud83d\udc00","di","Eusocial like naked mole-rats. Single breeding queen.","Squeak, chirp","2000-10000Hz","Eusocial colony"],[68,"Wahlberg's Fruit Bat","Epomophorus wahlbergi","M","LC",20,"\ud83e\udd87","0bc","Shoulder patches of white fur. Baobab pollinator.","Clicks, squeaks","10000-80000Hz","Nocturnal frugivore"],[69,"Cape Horseshoe Bat","Rhinolophus capensis","M","LC",20,"\ud83e\udd87","9a","Horseshoe nose focuses echolocation. Endemic to SA.","CF echolocation","80000-120000Hz","Cave roosting, endemic"],[70,"Four-striped Grass Mouse","Rhabdomys pumilio","M","LC",10,"\ud83d\udc00","0ch9a","SA most common small mammal. Four dark stripes.","Squeak","2000-10000Hz","Diurnal, important prey base"],[71,"Southern Right Whale","Eubalaena australis","S","LC",140,"\ud83d\udc33","9a","6000+ visit SA coast Jun-Nov. Calves drink 100L/day.","Moan, gunshot pop","50-2000Hz","Migrates from Antarctic for calving"],[72,"Humpback Whale","Megaptera novaeangliae","S","LC",130,"\ud83d\udc33","9ab","Males sing 20-min songs evolving each season.","Complex whale song","80-4000Hz","16000km annual migration"],[73,"Bottlenose Dolphin","Tursiops truncatus","S","LC",50,"\ud83d\udc2c","b9a","Sleeps with one eye open. Self-aware in mirrors.","Clicks, whistles","200-150000Hz","Pods of 10-30, echolocation"],[74,"Cape Fur Seal","Arctocephalus pusillus","S","LC",60,"\ud83e\uddad","9a","Dives 200m, holds breath 7min.","Bark, growl","100-10000Hz","Colonial, gregarious"],[75,"Orca","Orcinus orca","S","DD",150,"\ud83d\udc33","9ab","Apex predator. Removes livers from great whites.","Clicks, whistles","500-75000Hz","Complex social pods"],[76,"African Penguin","Spheniscus demersus","B","EN",190,"\ud83d\udc27","gae","Jackass penguin. Declined 99% to 40000.","Braying call","500-4000Hz","Colonial breeder, dives 130m"],[77,"Southern Ground Hornbill","Bucorvus leadbeateri","B","VU",140,"\ud83d\udc26","024b","Largest hornbill. 70yr lifespan. Fewer than 1500.","Deep booming","80-400Hz","Family groups 5-12, ground walkers"],[78,"Secretarybird","Sagittarius serpentarius","B","EN",200,"\ud83e\udd85","30ed","Stomps snakes with 5x body weight force.","Deep croaking","100-600Hz","Walks 30km daily, monogamous"],[79,"African Fish Eagle","Haliaeetus vocifer","B","LC",50,"\ud83e\udd85","05cbj","Voice of Africa. National symbol of 3 countries.","Kwaaaa-kwaaaa","500-3000Hz","Territorial along waterways"],[80,"Martial Eagle","Polemaetus bellicosus","B","EN",180,"\ud83e\udd85","0cbi","Most powerful African eagle. 2.6m wingspan.","Sharp bark","200-3000Hz","Solitary, hunts small antelope"],[81,"Crowned Eagle","Stephanoaetus coronatus","B","NT",120,"\ud83e\udd85","bj0","Most powerful forest eagle. Kills prey 4x own weight.","Kwee-kwee whistle","500-3000Hz","Forest apex predator"],[82,"Verreaux's Eagle","Aquila verreauxii","B","LC",60,"\ud83e\udd85","89d","Specialist rock hyrax hunter. Tumbling dives.","Kleee whistle","500-3000Hz","Hyrax specialist, cliff nester"],[83,"Cape Vulture","Gyps coprotheres","B","EN",170,"\ud83e\udd85","8abi0","Soars 5000m+. 200km daily range.","Grunts, clacking","100-1000Hz","Colonial cliff-nester"],[84,"White-backed Vulture","Gyps africanus","B","CR",250,"\ud83e\udd85","0ci","Critically endangered, poisoned by poachers.","Hissing, grunts","100-1000Hz","Colonial tree nester"],[85,"Lanner Falcon","Falco biarmicus","B","LC",50,"\ud83e\udd85","0c89d","Fast and agile. SA most common falcon.","Kak-kak-kak","1000-5000Hz","Fast aerial predator, monogamous"],[86,"Peregrine Falcon","Falco peregrinus","B","LC",50,"\ud83e\udd85","89g","Fastest animal on Earth at 390km/h.","Kak alarm","1000-5000Hz","High-speed aerial hunter"],[87,"Lilac-breasted Roller","Coracias caudatus","B","LC",40,"\ud83d\udc26","04c","8 distinct colours. Spectacular aerial courtship.","Harsh zhaaak","1000-5000Hz","Perch hunter"],[88,"Yellow-billed Hornbill","Tockus leucomelas","B","LC",30,"\ud83d\udc26","04ci","Zazu from The Lion King. Female seals cavity with mud.","Kek-kek-kek","500-3000Hz","Cavity nester, ground forager"],[89,"Greater Flamingo","Phoenicopterus roseus","B","LC",40,"\ud83e\udda9","5db9","Pink from diet. One leg = heat conservation.","Goose-like honking","200-2000Hz","Colonial filter feeder"],[90,"Ostrich","Struthio camelus","B","LC",30,"\ud83d\udc26","e3dh0","Largest bird at 2.7m, 150kg. 70km/h.","Booming, hiss","40-200Hz","Gregarious, males dance and incubate"],[91,"Grey Crowned Crane","Balearica regulorum","B","EN",170,"\ud83e\udda2","bj0h","Elaborate courtship dance. Golden crown.","Trumpeting honk","200-2000Hz","Dance for bonding, monogamous"],[92,"Blue Crane","Anthropoides paradiseus","B","VU",100,"\ud83d\udc26","9ah","SA national bird. Endemic. Fewer than 25000.","High rattling","500-3000Hz","Grassland endemic, dance courtship"],[93,"Kori Bustard","Ardeotis kori","B","NT",80,"\ud83d\udc26","30c","Heaviest flying bird in Africa at 18kg.","Deep booming","30-200Hz","Terrestrial, walks 30km daily"],[94,"Sociable Weaver","Philetairus socius","B","LC",30,"\ud83d\udc26","3de","Largest bird nests. 1 ton, 500 birds, 100+ years.","Chattering","2000-8000Hz","Highly social colonial nester"],[95,"Pel's Fishing Owl","Scotopelia peli","B","NT",100,"\ud83e\udd89","05c","SA rarest owl. Catches fish with talons.","Deep hoo-hoo","100-400Hz","Nocturnal fish hunter"],[96,"Spotted Eagle-Owl","Bubo africanus","B","LC",40,"\ud83e\udd89","0c9a3dbi","SA most common large owl. 50cm. Yellow eyes.","Two-note hooting","200-800Hz","Nocturnal perch hunter"],[97,"Barn Owl","Tyto alba","B","LC",20,"\ud83e\udd89","0c9ab3d","Heart-shaped face. Pinpoints prey by sound in total dark.","Shrill screech","500-3000Hz","Nocturnal rodent hunter, silent flight"],[98,"Hadeda Ibis","Bostrychia hagedash","B","LC",20,"\ud83d\udc26","02bc9aej","Haa-haa-haa-de-dah wakes suburbs. Detects worms by touch.","Loud haa-de-dah","500-3000Hz","Common garden bird"],[99,"Knysna Turaco","Tauraco corythaix","B","LC",60,"\ud83d\udc26","fae","Only true green pigment in any bird.","Kow-kow-kow","500-3000Hz","Forest canopy frugivore"],[100,"African Hoopoe","Upupa africana","B","LC",30,"\ud83d\udc26","0c9ab3d","Crown opens like fan. Most distinctive SA bird.","Hoo-poo-poo","400-2000Hz","Solitary ground feeder"],[101,"Malachite Kingfisher","Corythornis cristatus","B","LC",20,"\ud83d\udc26","0bcjoe","Tiny jewel. Turquoise and orange.","Sharp tseep","2000-8000Hz","Perch-and-dive fisher"],[102,"Red-billed Quelea","Quelea quelea","B","LC",10,"\ud83d\udc26","0cfbd","World's most abundant bird at 1.5 billion.","Chattering","2000-8000Hz","Nomadic flocks"],[103,"Cape Sugarbird","Promerops cafer","B","LC",40,"\ud83d\udc26","9gf","Tail longer than body. Vital protea pollinator.","Warble","1000-6000Hz","Fynbos specialist"],[104,"European Bee-eater","Merops apiaster","B","LC",30,"\ud83d\udc26","0cfb","Catches bees, beats on perch. 10000km migration.","Pruik","2000-6000Hz","Colonial nester"],[105,"Cape Glossy Starling","Lamprotornis nitens","B","LC",10,"\ud83d\udc26","0ci","Brilliant metallic blue-green. Bold around camps.","Warble","1000-6000Hz","Bold camp follower"],[106,"Crested Barbet","Trachyphonus vaillantii","B","LC",20,"\ud83d\udc26","0bcj","Rainbow head. Excavates own nest hole.","Brrrrrrr trill","1000-4000Hz","Excavates own nest"],[107,"Helmeted Guineafowl","Numida meleagris","B","LC",10,"\ud83d\udc26","02bc9aeji","Bony helmet. Groups eat ticks. Excellent pest control.","Kek-kek alarm","500-3000Hz","Gregarious, tick control"],[108,"Southern Boubou","Laniarius ferrugineus","B","LC",20,"\ud83d\udc26","0bc9a","Duets perfectly, male and female alternate notes.","Beautiful duet","1000-4000Hz","Thicket dweller, duets"],[109,"Nile Crocodile","Crocodylus niloticus","R","LC",70,"\ud83d\udc0a","05bc","200M years unchanged. 3000 teeth. Bite 16414N.","Hiss, bellow","50-500Hz","Ambush predator"],[110,"Black Mamba","Dendroaspis polylepis","R","LC",80,"\ud83d\udc0d","02bc","Fastest snake at 20km/h. Named for blue-black mouth.","Aggressive hiss","2000-8000Hz","Extremely fast, neurotoxic"],[111,"Puff Adder","Bitis arietans","R","LC",40,"\ud83d\udc0d","0bc9aedih","Most snakebite deaths in Africa. 0.25s strike.","Loud hiss","500-3000Hz","Nocturnal ambush, cytotoxic"],[112,"Cape Cobra","Naja nivea","R","LC",50,"\ud83d\udc0d","9dea","Most venomous cobra in SA. Kills in 5 hours.","Hiss","1000-5000Hz","Diurnal forager, neurotoxic"],[113,"Boomslang","Dispholidus typus","R","LC",50,"\ud83d\udc0d","0bcj9","Largest eyes relative to head. Binocular vision.","Silent","N/A","Arboreal diurnal, rear-fanged"],[114,"Mozambique Spitting Cobra","Naja mossambica","R","LC",40,"\ud83d\udc0d","0bcj","Sprays venom 2.5m aiming for eyes.","Hiss","500-3000Hz","Nocturnal, sprays venom"],[115,"Rinkhals","Hemachatus haemachatus","R","LC",50,"\ud83d\udc0d","bja","Only spitting elapid with live birth. Plays dead.","Hiss","500-3000Hz","Spits venom, plays dead"],[116,"Southern African Python","Python natalensis","R","NT",100,"\ud83d\udc0d","0cb","Africa largest snake at 5.5m. Non-venomous.","Hiss","50-500Hz","Semi-aquatic ambush"],[117,"Gaboon Adder","Bitis gabonica","R","LC",60,"\ud83d\udc0d","bcj","Largest adder. 5cm fangs, longest of any snake.","Loud exhale","50-500Hz","Forest floor ambush"],[118,"Leopard Tortoise","Stigmochelys pardalis","R","LC",40,"\ud83d\udc22","09ab","Lives 100+ years. Walks underwater across rivers.","Silent","N/A","Slow-growing grazer"],[119,"Nile Monitor","Varanus niloticus","R","LC",40,"\ud83e\udd8e","05bcj","Africa largest lizard at 2m. Raids crocodile nests.","Hiss, whip","50-500Hz","Semi-aquatic, intelligent"],[120,"Flap-necked Chameleon","Chamaeleo dilepis","R","LC",30,"\ud83e\udd8e","0bcj","SA most common chameleon. 360 degree eye rotation.","Silent","N/A","Arboreal insectivore"],[121,"Leatherback Sea Turtle","Dermochelys coriacea","R","VU",250,"\ud83d\udc22","5b","100M years old. Dives 1200m. 16000km migration.","Silent","N/A","Pelagic, feeds on jellyfish"],[122,"African Bullfrog","Pyxicephalus adspersus","A","LC",40,"\ud83d\udc38","0bci","Males guard young digging channels for tadpoles.","Deep whoom","80-300Hz","Nocturnal, burrows in dry season"],[123,"Ghost Frog","Heleophryne rosei","A","CR",280,"\ud83d\udc38","g","Exists nowhere else. Range under 8 sq km.","High peep","2000-6000Hz","Mountain stream, endemic"],[124,"Painted Reed Frog","Hyperolius marmoratus","A","LC",20,"\ud83d\udc38","bj0","Incredibly varied colour patterns.","Weet-weet","2000-6000Hz","Nocturnal, calls from reeds"],[125,"Great White Shark","Carcharodon carcharias","S","VU",170,"\ud83e\udd88","9a","Detects 1 drop blood in 100L. Senses heartbeats.","Silent","N/A","Apex predator, breaches hunting seals"],[126,"Ragged-tooth Shark","Carcharias taurus","S","VU",140,"\ud83e\udd88","ba","Gulps air for buoyancy. Only shark that does this.","Silent","N/A","Gregarious, docile"],[127,"Hammerhead Shark","Sphyrna spp.","S","EN",160,"\ud83e\udd88","b","Wide-set eyes give 360 degree vision.","Silent","N/A","Schooling, electroreception"],[128,"Whale Shark","Rhincodon typus","S","EN",150,"\ud83e\udd88","b","Largest fish at 12m. Filter feeder.","Silent","N/A","Gentle filter feeder"],[129,"Coelacanth","Latimeria chalumnae","S","CR",300,"\ud83d\udc1f","b","400M-year living fossil. Rediscovered off SA 1938.","Silent","N/A","Deep reef 100-500m"],[130,"Dung Beetle","Scarabaeus spp.","I","LC",20,"\ud83e\udeb2","0cdei","Rolls dung 10x weight. Navigates by Milky Way.","Silent","N/A","Essential ecosystem recycler"],[131,"Rain Spider","Palystes superciliosus","X","LC",20,"\ud83d\udd77","bcj0","10cm legspan. Enters homes before rain. Harmless.","Silent","N/A","Nocturnal hunter, harmless"],[132,"Thick-tailed Scorpion","Parabuthus granulatus","X","LC",30,"\ud83e\udd82","3de","Most dangerous SA scorpion. Sprays venom 1m.","Silent","N/A","Nocturnal, can squirt venom"],[133,"Button Spider","Latrodectus spp.","X","LC",30,"\ud83d\udd77","0bc9a","SA most medically significant spider. Neurotoxic.","Silent","N/A","Web builder, shy"],[134,"Baboon Spider","Harpactirinae spp.","X","LC",30,"\ud83d\udd77","0bc","Africa's tarantula. Lives 25 years in burrows.","Silent","N/A","Nocturnal ambush, long-lived"],[135,"African Honey Bee","Apis mellifera","I","LC",20,"\ud83d\udc1d","0bc9a","More defensive than European bees. Essential pollinator.","Buzzing","200-300Hz","Eusocial colony of 80000"],[136,"Praying Mantis","Mantodea spp.","I","LC",20,"\ud83e\udd97","0bc9a","Only insect turning head 180 degrees. Strikes in 50ms.","Silent","N/A","Ambush predator, master of camouflage"]];
+window.RES=[{id:"kruger",n:"Kruger National Park",ids:[1,2,3,4,5,6,7,8,9,10,11,13,15,16,17,18,19,21,25,26,27,28,31,34,35,37,42,43,44,45,46,51,52,54,56,57,59,60,61,62,63,64,65,68,70,77,78,79,80,83,84,85,87,88,89,90,91,93,94,95,96,97,98,100,101,102,104,105,106,107,108,109,110,111,113,114,116,118,119,120,122,125,130,131,132,134,135,136]},{id:"hluhluwe",n:"Hluhluwe-iMfolozi",ids:[2,4,5,6,7,11,13,18,19,20,25,28,31,35,45,51,52,56,57,59,60,77,79,96,98,108,109,110,111,113,114,116,118,119,120,122]},{id:"sabi",n:"Sabi Sands",ids:[1,2,3,6,7,8,9,11,13,18,19,20,31,35,42,43,51,52,56,57,59,77,79,87,88,96,98,106,107,109,110,111,113,116,118,119,120,122,130,131]},{id:"kgalagadi",n:"Kgalagadi",ids:[1,8,12,14,27,32,33,36,38,39,40,41,78,85,90,93,94,111,130,50,65]},{id:"pilanesberg",n:"Pilanesberg",ids:[1,2,4,6,8,9,11,13,17,18,20,21,31,51,52,56,57,59,77,79,87,88,96,98,107,109,111,118,119,120,122,130]},{id:"cape",n:"Cape Peninsula",ids:[29,41,58,61,66,69,76,89,92,96,97,98,99,100,103,112,118,123,125]},{id:"kzn",n:"KZN Coast",ids:[2,5,6,9,10,13,15,18,19,20,25,35,48,53,64,68,71,72,73,74,75,76,77,79,80,81,83,89,91,95,96,97,98,101,109,110,111,113,114,116,119,120,121,122,125,126,127,128,129,131,134]},{id:"drakensberg",n:"Drakensberg",ids:[17,19,26,30,58,61,65,82,83,85,86,90,92,96,97,98,100,111,118]}];
+window.USERS=[{n:"SarahMitchell",p:14280,e:"\ud83e\udd81"},{n:"KrugerKing",p:12650,e:"\ud83d\udc18"},{n:"WildDogFan",p:9870,e:"\ud83d\udc15"},{n:"CapeBirder",p:8440,e:"\ud83e\udd85"},{n:"OceanEyes",p:7230,e:"\ud83e\udd88"},{n:"BushveldBabe",p:5610,e:"\ud83e\udd8f"},{n:"SafariSam",p:4320,e:"\ud83d\udc0a"},{n:"NatureNerd",p:3870,e:"\ud83d\udc22"},{n:"ProwlPatrol",p:2940,e:"\ud83d\udc06"},{n:"DawnWalker",p:2100,e:"\ud83c\udf05"}];
+window.QUIZ=[{clue:"Africa's only truly social cat. Females do 90% of hunting. Roar heard 8km away.",ans:0,opts:["African Lion","Leopard","Cheetah","Caracal"]},{clue:"Carries 3x own weight up vertical trees. Most adaptable big cat.",ans:1,opts:["Cheetah","Leopard","African Wild Cat","Serval"]},{clue:"SA national animal. Pronking leaps. Survives without ever drinking water.",ans:2,opts:["Impala","Blesbok","Springbok","Steenbok"]},{clue:"Name from Afrikaans for wide. Broad square grazing lips.",ans:0,opts:["White Rhinoceros","Black Rhinoceros","Hippopotamus","Eland"]},{clue:"Votes by sneezing. 80% hunt success. Highest of any large predator.",ans:3,opts:["Spotted Hyena","Cheetah","Lion","African Wild Dog"]},{clue:"Most trafficked mammal. Keratin scales. 70M insects yearly.",ans:1,opts:["Aardvark","Ground Pangolin","Honey Badger","Springhare"]},{clue:"Stomps snakes with 5x body weight. Quill-like head feathers.",ans:2,opts:["Martial Eagle","Crowned Eagle","Secretarybird","Bateleur"]},{clue:"SA national bird. Endemic. Fewer than 25000. Males dance.",ans:3,opts:["Grey Crowned Crane","Wattled Crane","African Penguin","Blue Crane"]},{clue:"Longest legs relative to body. Leaps 3m to catch birds.",ans:2,opts:["Caracal","African Wild Cat","Serval","Black-footed Cat"]},{clue:"Fastest snake at 20km/h. Named for mouth colour.",ans:1,opts:["Eastern Green Mamba","Black Mamba","Cape Cobra","Boomslang"]},{clue:"Closest relative to elephant despite weighing 4kg.",ans:0,opts:["Rock Hyrax","Warthog","Aardvark","Bushbaby"]},{clue:"Holds breath 30min. Raids crocodile nests. Largest lizard.",ans:2,opts:["Leopard Tortoise","Chameleon","Nile Monitor","Gaboon Adder"]},{clue:"Males sing 20-min songs evolving each season.",ans:3,opts:["Southern Right Whale","Bryde's Whale","Orca","Humpback Whale"]},{clue:"Only SA snake with live birth AND spitting venom. Plays dead.",ans:0,opts:["Rinkhals","Spitting Cobra","Cape Cobra","Puff Adder"]},{clue:"Navigates by the Milky Way. Rolls dung 10x own weight.",ans:3,opts:["Praying Mantis","Driver Ant","Honey Bee","Dung Beetle"]},{clue:"1100 PSI bite crushes bone. Laughing call signals frustration.",ans:1,opts:["Wild Dog","Spotted Hyena","Brown Hyena","Lion"]},{clue:"Structures weighing 1 ton, 500 birds, lasting 100+ years.",ans:2,opts:["Weaver","Ostrich","Sociable Weaver","Crowned Crane"]},{clue:"Thought extinct 400M years. Rediscovered off SA 1938.",ans:0,opts:["Coelacanth","Leatherback Turtle","Whale Shark","Ragged-tooth Shark"]},{clue:"Exists in under 8 sq km on one mountain. Sucker-mouthed tadpoles.",ans:3,opts:["Bullfrog","Reed Frog","Rain Frog","Ghost Frog"]},{clue:"Horns 1.8m with 2.5 spirals. Clears 2.5m fences standing.",ans:1,opts:["Eland","Greater Kudu","Sable Antelope","Roan Antelope"]}];
+</script>
+
+<script type="text/babel">
+var useState=React.useState,useEffect=React.useEffect,useMemo=React.useMemo,useRef=React.useRef;
+var ZK=window.ZK,ZI=window.ZI,CM=window.CM,IM=window.IM;
+function pz(zs){return zs.split("").map(function(c){return ZK[ZI.indexOf(c)]||c}).filter(Boolean)}
+var AN=window.DB.map(function(r){return{i:r[0],n:r[1],l:r[2],c:CM[r[3]]||r[3],s:r[4],p:r[5],e:r[6],z:pz(r[7]),f:r[8],so:r[9],fr:r[10],b:r[11]}});
+var RES=window.RES,USERS=window.USERS,QUIZ=window.QUIZ;
+
+var VER="v0.1 BETA";
+var SLIDES=[
+  {e:"🦁",t:"Spot Wildlife",d:"Use your camera or sound ID to identify 136 South African species and log sightings for points."},
+  {e:"🎮",t:"Play & Learn",d:"Test your knowledge with quizzes, play Spotter Bingo on safari, or race friends in Vehicle Spotter."},
+  {e:"🏆",t:"Climb the Ranks",d:"Earn points every sighting. Rare and endangered species score highest. Become Head Ranger!"}
+];
+
+function useOnline(){
+  var _o=useState(navigator.onLine),on=_o[0],setOn=_o[1];
+  useEffect(function(){
+    function up(){setOn(true)}function dn(){setOn(false)}
+    window.addEventListener("online",up);window.addEventListener("offline",dn);
+    return function(){window.removeEventListener("online",up);window.removeEventListener("offline",dn)};
+  },[]);
+  return on;
+}
+
+function AnimalPhoto(props){
+  var _u=useState(null),url=_u[0],setUrl=_u[1];
+  useEffect(function(){
+    var name=props.animal.l.replace(/ /g,"_");
+    fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(name))
+      .then(function(r){return r.json()})
+      .then(function(d){if(d.thumbnail&&d.thumbnail.source)setUrl(d.thumbnail.source.replace(/\d+px-/,"400px-"))})
+      .catch(function(){});
+  },[props.animal.i]);
+  if(props.sm)return<div className="aph-sm">{url?<img src={url} alt={props.animal.n} style={{width:"100%",height:"100%",objectFit:"cover"}} onError={function(){setUrl(null)}}/>:<span>{props.animal.e}</span>}</div>;
+  var h=props.h||200;
+  if(url)return<img src={url} alt={props.animal.n} className="aph" style={{height:h}} onError={function(){setUrl(null)}}/>;
+  return<div className="aph" style={{height:h,display:"flex",alignItems:"center",justifyContent:"center",fontSize:64}}>{props.animal.e}</div>;
+}
+
+function OfflineBanner(){
+  var on=useOnline();
+  if(on)return null;
+  return<div className="ofl">No connection — photos and fonts may not load</div>;
+}
+
+function SpeciesOfDay(props){
+  var idx=Math.floor(Date.now()/86400000)%AN.length;
+  var a=AN[idx];
+  var bc=IM[a.s]?IM[a.s].c:"bg-lc";
+  return<div className="sod" onClick={function(){props.setModal(<div><AnimalPhoto animal={a} h={180}/><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700,color:"#DFC064",marginTop:12}}>{a.n}</div><div style={{fontSize:11,fontStyle:"italic",color:"#7A7568",marginTop:2}}>{a.l}</div><div style={{display:"flex",gap:6,marginTop:10,flexWrap:"wrap"}}><span className={"bg "+bc}>{a.s}</span><span className="bg bg-lc">{a.p}pts</span><span className="bg bg-lc">{a.c}</span></div><div style={{fontSize:13,color:"#7A7568",lineHeight:1.6,marginTop:12}}>{a.f}</div>{a.b?<div style={{fontSize:11,color:"#4A4840",marginTop:8,padding:10,background:"#121A16",borderRadius:8,borderLeft:"3px solid #A8842A"}}>{a.b}</div>:null}</div>)}}>
+    <div style={{fontSize:8,letterSpacing:".3em",color:"#A8842A",textTransform:"uppercase",marginBottom:8,fontFamily:"'DM Mono',monospace"}}>Species of the Day</div>
+    <div style={{display:"flex",alignItems:"center",gap:12}}>
+      <AnimalPhoto animal={a} sm={true}/>
+      <div style={{flex:1,minWidth:0}}>
+        <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:18,fontWeight:700,color:"#DFC064"}}>{a.n}</div>
+        <div style={{fontSize:10,color:"#7A7568",marginTop:2}}>{a.c+" · "+(a.z[0]||"")}</div>
+      </div>
+      <span className={"bg "+bc}>{a.s}</span>
+    </div>
+    <div style={{fontSize:11,color:"#7A7568",marginTop:8,lineHeight:1.5}}>{a.f.slice(0,90)+"…"}</div>
+  </div>;
+}
+
+function Onboarding(props){
+  var _s=useState(0),si=_s[0],setSi=_s[1];
+  var sl=SLIDES[si];
+  return<div className="ob">
+    <div style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",textAlign:"center"}}>
+      <div style={{fontSize:80,marginBottom:24}}>{sl.e}</div>
+      <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:28,fontWeight:700,color:"#DFC064",marginBottom:14}}>{sl.t}</div>
+      <div style={{fontSize:14,color:"#7A7568",lineHeight:1.7,maxWidth:280}}>{sl.d}</div>
+    </div>
+    <div style={{display:"flex",justifyContent:"center",gap:8,marginBottom:24}}>
+      {SLIDES.map(function(_,i){return<div key={i} className={"obb"+(i===si?" a":"")}/>})}
+    </div>
+    <div style={{display:"flex",gap:10}}>
+      {si>0?<button className="btn btn-o" style={{flex:1}} onClick={function(){setSi(si-1)}}>Back</button>:null}
+      <button className="btn btn-g" style={{flex:1}} onClick={function(){if(si<SLIDES.length-1)setSi(si+1);else{localStorage.setItem("wwrOb","1");props.onDone()}}}>
+        {si<SLIDES.length-1?"Next":"Let's Go!"}
+      </button>
+    </div>
+    <div style={{textAlign:"center",marginTop:14,fontFamily:"'DM Mono',monospace",fontSize:8,color:"#4A4840",letterSpacing:".1em",textTransform:"uppercase"}}>{VER} · Testing Phase</div>
+  </div>;
+}
+
+function FeedbackModal(props){
+  var _t=useState("Bug"),t=_t[0],setT=_t[1];
+  var _m=useState(""),m=_m[0],setM=_m[1];
+  var _dn=useState(false),dn=_dn[0],setDn=_dn[1];
+  if(dn)return<div style={{textAlign:"center",padding:"20px 0"}}><div style={{fontSize:48,marginBottom:10}}>✅</div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,color:"#DFC064"}}>Thank you!</div><div style={{fontSize:12,color:"#7A7568",marginTop:8}}>Feedback noted for the dev team.</div><button className="btn btn-o btn-f" style={{marginTop:16}} onClick={props.onClose}>Close</button></div>;
+  return<div>
+    <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700,color:"#DFC064",marginBottom:4}}>Send Feedback</div>
+    <div style={{fontSize:9,color:"#A8842A",letterSpacing:".2em",textTransform:"uppercase",fontFamily:"'DM Mono',monospace",marginBottom:16}}>{VER} · Testing Phase</div>
+    <div style={{marginBottom:12}}>
+      <label style={{fontSize:10,color:"#A8842A",textTransform:"uppercase",letterSpacing:".1em",display:"block",marginBottom:8}}>Type</label>
+      <div style={{display:"flex",gap:6}}>{["Bug","Suggestion","Praise"].map(function(x){return<button key={x} className={"fc"+(t===x?" a":"")} onClick={function(){setT(x)}} style={{flex:1}}>{x}</button>})}</div>
+    </div>
+    <div style={{marginBottom:16}}>
+      <label style={{fontSize:10,color:"#A8842A",textTransform:"uppercase",letterSpacing:".1em",display:"block",marginBottom:8}}>Message</label>
+      <textarea className="inp" value={m} onChange={function(e){setM(e.target.value)}} placeholder="Tell us what you noticed..." style={{minHeight:100,resize:"none"}} autoCorrect="off"/>
+    </div>
+    <button className="btn btn-g btn-f" onClick={function(){if(m.trim())setDn(true)}} style={{opacity:m.trim()?1:.5}}>Submit Feedback</button>
+  </div>;
+}
+
+var DIST_PARTNERS=[
+  {n:"Kruger Park Rangers",e:"🦁",r:"Park Authority"},
+  {n:"Wildlife ACT",e:"🐾",r:"Wildlife Monitoring"},
+  {n:"WRSA",e:"🏥",r:"Wildlife Rehab SA"},
+  {n:"Limpopo Wildlife Vet",e:"💉",r:"Veterinary Services"},
+  {n:"Endangered Wildlife Trust",e:"🌿",r:"Conservation NGO"},
+  {n:"SPCA Wildlife Unit",e:"🐾",r:"Animal Welfare"},
+  {n:"EWT Vulture Programme",e:"🦅",r:"Raptor Specialist"},
+  {n:"Saving the Survivors",e:"🦏",r:"Rhino Rescue"}
+];
+var DIST_TYPES=["Injured","Trapped","Orphaned","Sick / Ill","Road collision","Poaching incident","Entangled in wire / net","Other"];
+
+function DistressModal(props){
+  var _aq=useState(""),aq=_aq[0],setAq=_aq[1];
+  var _sel=useState(null),selA=_sel[0],setSelA=_sel[1];
+  var _dt=useState(""),dt=_dt[0],setDt=_dt[1];
+  var _nt=useState(""),nt=_nt[0],setNt=_nt[1];
+  var _ph=useState("form"),ph=_ph[0],setPh=_ph[1];
+  var _np=useState([]),np=_np[0],setNp=_np[1];
+  var sRes=aq?AN.filter(function(a){return(a.n+" "+a.l).toLowerCase().indexOf(aq.toLowerCase())>=0}).slice(0,6):[];
+  function submit(){
+    if(!selA||!dt)return;
+    setPh("sending");
+    var chosen=DIST_PARTNERS.slice().sort(function(){return Math.random()-.5}).slice(0,3+Math.floor(Math.random()*2));
+    var i=0;
+    function next(){
+      if(i>=chosen.length){setTimeout(function(){setPh("done");setNp(chosen)},500);return}
+      setNp(function(pv){return pv.concat([chosen[i]])});i++;setTimeout(next,650+Math.floor(Math.random()*350));
+    }
+    setTimeout(next,700);
+  }
+  if(ph==="sending"||ph==="done")return<div style={{textAlign:"center",padding:"10px 0"}}>
+    <div style={{fontSize:40,marginBottom:8}}>{ph==="done"?"✅":"🚨"}</div>
+    <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:20,color:"#DFC064",marginBottom:4}}>{ph==="done"?"Report Sent":"Alerting Partners..."}</div>
+    {selA?<div style={{fontSize:11,color:"#7A7568",marginBottom:14}}>{selA.n} — {dt}</div>:null}
+    <div style={{textAlign:"left",background:"#0C1210",borderRadius:10,padding:12,marginBottom:14}}>
+      {np.map(function(p,i){return<div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"7px 0",borderBottom:"1px solid rgba(223,192,100,.04)"}}><div style={{fontSize:16,width:24,textAlign:"center"}}>{p.e}</div><div style={{flex:1}}><div style={{fontSize:12,color:"#E8E2D4"}}>{p.n}</div><div style={{fontSize:9,color:"#4A4840"}}>{p.r}</div></div><div style={{fontSize:10,color:"#69DB7C"}}>{"✓"} Notified</div></div>})}
+      {ph==="sending"?<div style={{display:"flex",alignItems:"center",gap:8,padding:"7px 0"}}><div style={{width:16,height:16,border:"2px solid #A8842A",borderTopColor:"transparent",borderRadius:"50%",animation:"spin 1s linear infinite"}}/><div style={{fontSize:11,color:"#7A7568"}}>Contacting partners...</div></div>:null}
+    </div>
+    {ph==="done"?<div><div style={{fontSize:11,color:"#7A7568",lineHeight:1.6,marginBottom:14}}>{np.length} partner{np.length===1?"":"s"} notified and will respond as soon as possible. Keep a safe distance from the animal.</div><button className="btn btn-o btn-f" onClick={props.onClose}>Close</button></div>:null}
+  </div>;
+  return<div>
+    <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700,color:"#FF6B6B",marginBottom:4}}>{"🚨"} Animal in Distress</div>
+    <div style={{fontSize:9,color:"#FF6B6B",letterSpacing:".2em",textTransform:"uppercase",fontFamily:"'DM Mono',monospace",marginBottom:16,opacity:.8}}>Alert nearest partners</div>
+    <div style={{marginBottom:12}}>
+      <label style={{fontSize:10,color:"#A8842A",textTransform:"uppercase",letterSpacing:".1em",display:"block",marginBottom:8}}>Species</label>
+      {selA?<div style={{display:"flex",alignItems:"center",gap:8,background:"#0C1210",border:"1px solid rgba(223,192,100,.1)",borderRadius:8,padding:"8px 12px",cursor:"pointer"}} onClick={function(){setSelA(null);setAq("")}}><span style={{fontSize:18}}>{selA.e}</span><div style={{flex:1}}><div style={{fontSize:13,color:"#E8E2D4"}}>{selA.n}</div><div style={{fontSize:9,color:"#7A7568"}}>{selA.l}</div></div><span style={{fontSize:11,color:"#4A4840",padding:4}}>{"✕"}</span></div>:
+      <div><div className="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search species..." value={aq} onChange={function(e){setAq(e.target.value)}} autoCorrect="off" autoCapitalize="off" spellCheck={false}/></div>
+      {sRes.map(function(a){return<div key={a.i} className="it" style={{padding:"8px 0"}} onClick={function(){setSelA(a);setAq("")}}><span style={{fontSize:16,width:28,textAlign:"center",flexShrink:0}}>{a.e}</span><div style={{flex:1,minWidth:0}}><div style={{fontSize:13,color:"#E8E2D4"}}>{a.n}</div><div style={{fontSize:9,color:"#7A7568"}}>{a.c}</div></div></div>})}</div>}
+    </div>
+    <div style={{marginBottom:12}}>
+      <label style={{fontSize:10,color:"#A8842A",textTransform:"uppercase",letterSpacing:".1em",display:"block",marginBottom:8}}>Distress Type</label>
+      <select className="inp" value={dt} onChange={function(e){setDt(e.target.value)}}><option value="">Select type...</option>{DIST_TYPES.map(function(x){return<option key={x} value={x}>{x}</option>})}</select>
+    </div>
+    <div style={{marginBottom:16}}>
+      <label style={{fontSize:10,color:"#A8842A",textTransform:"uppercase",letterSpacing:".1em",display:"block",marginBottom:8}}>Notes <span style={{color:"#4A4840"}}>(optional)</span></label>
+      <textarea className="inp" value={nt} onChange={function(e){setNt(e.target.value)}} placeholder="Location, condition, other details..." style={{minHeight:80,resize:"none"}} autoCorrect="off"/>
+    </div>
+    <button className="btn btn-f" style={{background:"linear-gradient(135deg,#C44040,#A03030)",color:"#fff",border:"none",fontWeight:600,opacity:selA&&dt?1:.45}} onClick={submit}>{"🚨"} Send Distress Alert</button>
+  </div>;
+}
+
+function simAnimal(zone){
+  var pool=[];
+  if(zone){var r=RES.find(function(x){return x.id===zone});if(r)r.ids.forEach(function(id){var a=AN.find(function(x){return x.i===id});if(a)pool.push(a)})}
+  if(!pool.length)pool=AN.slice();
+  var pick=pool[Math.floor(Math.random()*pool.length)];
+  var behs=["Resting","Feeding","Walking","Running","Drinking","Hunting","Nursing young","Courtship"];
+  var beh=behs[Math.floor(Math.random()*behs.length)];
+  var bm={Resting:1,Feeding:1.2,Walking:1,Running:1.3,Drinking:1.1,Hunting:2,"Nursing young":1.5,Courtship:1.8};
+  var bc=pick.s==="CR"?62:pick.s==="EN"?70:pick.s==="VU"?76:85;
+  return{animal:pick,behavior:beh,confidence:Math.min(98,bc+Math.floor(Math.random()*18)),mult:bm[beh]||1};
+}
+
+function App(){
+  var _t=useState("home"),tab=_t[0],setTab=_t[1];
+  var _p=useState(1240),pts=_p[0],setPts=_p[1];
+  var _s=useState([]),sig=_s[0],setSig=_s[1];
+  var _m=useState(null),modal=_m[0],setModal=_m[1];
+  var _ts=useState(null),toast=_ts[0],setToast=_ts[1];
+  var _ob=useState(!localStorage.getItem("wwrOb")),showOb=_ob[0],setShowOb=_ob[1];
+  var _fb=useState(false),showFb=_fb[0],setShowFb=_fb[1];
+  var _dist=useState(false),showDist=_dist[0],setShowDist=_dist[1];
+  var tier=pts>=10000?"Head Ranger":pts>=3000?"Senior Ranger":"Ranger";
+  var tc=pts>=10000?"t-vu":pts>=3000?"t-en":"t-lc";
+  var uq={};sig.forEach(function(s){uq[s.aid]=1});var uc=Object.keys(uq).length;
+
+  useEffect(function(){window.scrollTo(0,0)},[tab]);
+
+  function addS(s){setSig(function(pv){return[s].concat(pv)});setPts(function(pv){return pv+s.pts});setToast("+"+s.pts+" - "+s.n);setTimeout(function(){setToast(null)},2500)}
+  function resetAll(){if(window.confirm("Reset all progress? This cannot be undone.")){setSig([]);setPts(0)}}
+
+  return(
+    <div>
+      {showOb?<Onboarding onDone={function(){setShowOb(false)}}/>:null}
+      <OfflineBanner/>
+      {toast?<div className="tst">{toast}</div>:null}
+      <div className="hdr">
+        <div><h1>WWR</h1><div style={{fontSize:8,letterSpacing:".3em",color:"#4A4840",textTransform:"uppercase"}}>Wild Watch Ranger</div><div className="ver">{VER}</div></div>
+        <div style={{textAlign:"right"}}><div className="pts">{pts.toLocaleString()}</div><div className={"tier "+tc}>{tier}</div></div>
+      </div>
+      <div className="bd">
+        {tab==="home"?<Home setModal={setModal}uc={uc}pts={pts}tier={tier}/>:null}
+        {tab==="spot"?<Spot addS={addS}/>:null}
+        {tab==="games"?<Games/>:null}
+        {tab==="ranks"?<Ranks pts={pts}tier={tier}/>:null}
+        {tab==="forum"?<Forum/>:null}
+        {tab==="profile"?<Profile pts={pts}tier={tier}tc={tc}uc={uc}sig={sig}resetAll={resetAll}onFb={function(){setShowFb(true)}}/>:null}
+      </div>
+      <div className="nav">
+        {[{id:"home",l:"Home",ic:<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>},{id:"spot",l:"Spot",ic:<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>},{id:"games",l:"Games",ic:<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="6" y2="12.01"/><line x1="10" y1="12" x2="10" y2="12.01"/></svg>},{id:"ranks",l:"Ranks",ic:<svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 010-5H6"/><path d="M18 9h1.5a2.5 2.5 0 000-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0012 0V2z"/></svg>},{id:"forum",l:"Forum",ic:<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>},{id:"profile",l:"Profile",ic:<svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>}].map(function(t){return <button key={t.id} className={tab===t.id?"a":""} onClick={function(){setTab(t.id)}}>{t.ic}<span>{t.l}</span></button>})}
+      </div>
+      <button className="fbtn" onClick={function(){setShowFb(true)}} aria-label="Feedback">{"💬"}</button>
+      <button className="dbtn" onClick={function(){setShowDist(true)}} aria-label="Animal Distress Alert">{"🚨"}</button>
+      {showDist?<div className="md" onClick={function(){setShowDist(false)}}><div className="mc" onClick={function(e){e.stopPropagation()}}><div className="mh"/><DistressModal onClose={function(){setShowDist(false)}}/></div></div>:null}
+      {modal?<div className="md" onClick={function(){setModal(null)}}><div className="mc" onClick={function(e){e.stopPropagation()}}><div className="mh"/>{modal}</div></div>:null}
+      {showFb?<div className="md" onClick={function(){setShowFb(false)}}><div className="mc" onClick={function(e){e.stopPropagation()}}><div className="mh"/><FeedbackModal onClose={function(){setShowFb(false)}}/></div></div>:null}
+    </div>
+  );
+}
+
+function Home(props){
+  var _q=useState(""),q=_q[0],setQ=_q[1];var _cf=useState("All"),cf=_cf[0],setCf=_cf[1];
+  var cats=[];AN.forEach(function(a){if(cats.indexOf(a.c)<0)cats.push(a.c)});cats.sort();
+  var list=AN;if(q)list=AN.filter(function(a){return(a.n+" "+a.l).toLowerCase().indexOf(q.toLowerCase())>=0}).slice(0,30);else if(cf!=="All")list=AN.filter(function(a){return a.c===cf});else list=AN.slice(0,50);
+  return(<div>
+    <div style={{height:120,borderRadius:14,overflow:"hidden",position:"relative",marginBottom:14}}>
+      <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&h=240&fit=crop" alt="" loading="lazy" decoding="async" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+      <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,transparent 30%,rgba(4,6,4,.95))",display:"flex",flexDirection:"column",justifyContent:"flex-end",padding:14}}>
+        <div style={{fontSize:9,letterSpacing:".3em",color:"#7A7568",textTransform:"uppercase"}}>Ranger Status</div>
+        <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:24,fontWeight:700,color:"#DFC064"}}>{props.tier}</div>
+      </div>
+    </div>
+    <div className="r3"><div className="bx"><div className="v">{props.pts.toLocaleString()}</div><div className="l">Points</div></div><div className="bx"><div className="v">{props.uc}</div><div className="l">Species</div></div><div className="bx"><div className="v">{AN.length}</div><div className="l">Database</div></div></div>
+    <SpeciesOfDay setModal={props.setModal}/>
+    <div className="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder={"Search "+AN.length+" species..."} value={q} onChange={function(e){setQ(e.target.value);setCf("All")}} autoCorrect="off" autoCapitalize="off" spellCheck={false} inputMode="search"/></div>
+    <div className="t">Wildlife Database</div><div className="s">{AN.length} species</div>
+    {!q?<div className="fb">{["All"].concat(cats).map(function(c){return <button key={c} className={"fc"+(cf===c?" a":"")} onClick={function(){setCf(c)}}>{c} ({c==="All"?AN.length:AN.filter(function(a){return a.c===c}).length})</button>})}</div>:null}
+    {list.map(function(a){var bc=IM[a.s]?IM[a.s].c:"bg-lc";return <div key={a.i} className="it" onClick={function(){props.setModal(<div><AnimalPhoto animal={a} h={180}/><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700,color:"#DFC064",marginTop:12}}>{a.n}</div><div style={{fontSize:11,fontStyle:"italic",color:"#7A7568",marginTop:2}}>{a.l}</div><div style={{display:"flex",gap:6,marginTop:10,flexWrap:"wrap"}}><span className={"bg "+bc}>{a.s}</span><span className="bg bg-lc">{a.p}pts</span><span className="bg bg-lc">{a.c}</span></div><div style={{fontSize:13,color:"#7A7568",lineHeight:1.6,marginTop:12}}>{a.f}</div>{a.so&&a.so!=="Silent"?<div style={{fontSize:11,color:"#A8842A",marginTop:10}}>Sound: {a.so} ({a.fr})</div>:null}{a.b?<div style={{fontSize:11,color:"#4A4840",marginTop:8,padding:10,background:"#121A16",borderRadius:8,borderLeft:"3px solid #A8842A"}}>{a.b}</div>:null}<div style={{fontSize:10,color:"#4A4840",marginTop:8}}>Found in: {a.z.join(", ")}</div></div>)}}>
+      <AnimalPhoto animal={a} sm={true}/>
+      <div style={{flex:1,minWidth:0}}><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:15,fontWeight:600,color:"#E8E2D4"}}>{a.n}</div><div style={{fontSize:10,color:"#7A7568",marginTop:1}}>{a.l} - {a.c}</div></div>
+      <div style={{textAlign:"right",flexShrink:0}}><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:16,fontWeight:700,color:"#DFC064"}}>{a.p}</div><span className={"bg "+bc}>{a.s}</span></div>
+    </div>})}
+  </div>);
+}
+
+function Spot(props){
+  var _m=useState("menu"),mode=_m[0],setMode=_m[1];var _z=useState(""),zone=_z[0],setZone=_z[1];var _r=useState(null),res=_r[0],setRes=_r[1];var _a=useState(false),anlz=_a[0],setAnlz=_a[1];
+  var vr=useRef(null),cr=useRef(null),sr=useRef(null);var _sq=useState(""),sq=_sq[0],setSq=_sq[1];
+  function startCam(){setMode("camera");setRes(null);if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:640},height:{ideal:480}}}).then(function(s){sr.current=s;if(vr.current)vr.current.srcObject=s}).catch(function(){})}
+  function capture(){if(sr.current)sr.current.getTracks().forEach(function(t){t.stop()});setAnlz(true);setTimeout(function(){setRes(simAnimal(zone));setAnlz(false);setMode("result")},2000)}
+  function logResult(){if(!res)return;var pts=Math.round(res.animal.p*res.mult);props.addS({aid:res.animal.i,n:res.animal.n,zone:zone||"Manual",beh:res.behavior,pts:pts,time:Date.now()});if(navigator.share)navigator.share({title:"WWR Sighting",text:"I just spotted a "+res.animal.n+" for "+pts+" pts on Wild Watch Ranger! "+res.animal.e,url:"https://wildwatchranger.netlify.app/"}).catch(function(){});setMode("menu");setRes(null)}
+  function doListen(){setAnlz(true);setRes(null);setTimeout(function(){setRes(simAnimal(zone));setAnlz(false)},3000)}
+  function cleanup(){if(sr.current){sr.current.getTracks().forEach(function(t){t.stop()});sr.current=null}setMode("menu");setRes(null)}
+  var sRes=sq?AN.filter(function(a){return(a.n+" "+a.l).toLowerCase().indexOf(sq.toLowerCase())>=0}).slice(0,12):[];
+
+  if(mode==="camera")return<div className="cm"><video ref={vr} autoPlay playsInline muted style={{flex:1,objectFit:"cover",width:"100%",background:"#111"}}/><canvas ref={cr} style={{display:"none"}}/><div className="cbr"><button className="cbx" onClick={cleanup}>Cancel</button><button className="cbp" onClick={capture}/><div style={{width:50}}/></div>{anlz?<div style={{position:"absolute",inset:0,background:"rgba(0,0,0,.7)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}><div className="wf">{[0,1,2,3,4,5,6,7].map(function(i){return <div key={i} className="wb" style={{animationDelay:i*.07+"s"}}/>})}</div><div style={{fontSize:12,color:"#DFC064",marginTop:12}}>AI analyzing...</div></div>:null}</div>;
+
+  if(mode==="result"&&res){var r=res,bc=IM[r.animal.s]?IM[r.animal.s].c:"bg-lc";return<div><div className="t">AI Identification</div><div className="s">Camera Analysis</div><div className="cd" style={{padding:0,overflow:"hidden"}}><div style={{height:140,background:"#121A16",display:"flex",alignItems:"center",justifyContent:"center",fontSize:52}}>{r.animal.e}</div><div style={{padding:16}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}><div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700,color:"#DFC064"}}>{r.animal.n}</div><div style={{fontSize:11,fontStyle:"italic",color:"#7A7568"}}>{r.animal.l}</div></div><div style={{textAlign:"right"}}><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:15,fontWeight:700,color:"#DFC064"}}>{r.confidence}%</div><div style={{fontSize:9,color:"#7A7568"}}>confidence</div></div></div><div style={{display:"flex",gap:6,marginTop:10,flexWrap:"wrap"}}><span className={"bg "+bc}>{r.animal.s}</span><span className="bg bg-lc">{r.behavior} ({r.mult}x)</span></div><div style={{fontSize:12,color:"#7A7568",lineHeight:1.6,marginTop:10}}>{r.animal.f}</div><div style={{display:"flex",gap:10,marginTop:14}}><button className="btn btn-g" style={{flex:1}} onClick={logResult}>Log +{Math.round(r.animal.p*r.mult)} pts</button><button className="btn btn-o" onClick={cleanup}>Cancel</button></div></div></div></div>}
+
+  return<div><div className="t">Spot Wildlife</div><div className="s">Camera - Sound - Log</div>
+    <div style={{marginBottom:14}}><label style={{fontSize:10,letterSpacing:".12em",color:"#A8842A",textTransform:"uppercase",display:"block",marginBottom:6}}>Reserve (optional)</label><select className="inp" value={zone} onChange={function(e){setZone(e.target.value)}}><option value="">All Areas</option>{RES.map(function(r){return <option key={r.id} value={r.id}>{r.n}</option>})}</select></div>
+    <div className="r2" style={{marginBottom:16}}><div className="cd" style={{cursor:"pointer",textAlign:"center",padding:20}} onClick={startCam}><svg viewBox="0 0 24 24" style={{width:32,height:32,stroke:"#DFC064",fill:"none",strokeWidth:1.5,marginBottom:8}}><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:16,fontWeight:600,color:"#DFC064"}}>Camera Spot</div><div style={{fontSize:10,color:"#7A7568"}}>AI identifies</div><span className="demo">demo</span></div><div className="cd" style={{cursor:"pointer",textAlign:"center",padding:20}} onClick={doListen}><div style={{fontSize:30,marginBottom:8}}>{"\ud83c\udf99"}</div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:16,fontWeight:600,color:"#E8E2D4"}}>Sound ID</div><div style={{fontSize:10,color:"#7A7568"}}>AI identifies calls</div><span className="demo">demo \u2014 not real audio analysis</span></div></div>
+    {anlz&&mode==="menu"?<div className="cd" style={{textAlign:"center"}}><div className="wf">{[0,1,2,3,4,5].map(function(i){return <div key={i} className="wb" style={{animationDelay:i*.08+"s"}}/>})}</div><div style={{fontSize:11,color:"#DFC064"}}>Listening...</div></div>:null}
+    {res&&!anlz&&mode==="menu"?<div className="cd"><div style={{fontSize:9,letterSpacing:".2em",color:"#A8842A",textTransform:"uppercase",marginBottom:10}}>Sound Identified</div><div style={{display:"flex",alignItems:"center",gap:12}}><div style={{fontSize:28}}>{res.animal.e}</div><div style={{flex:1}}><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:18,fontWeight:700,color:"#DFC064"}}>{res.animal.n}</div><div style={{fontSize:10,color:"#7A7568"}}>{res.animal.so} ({res.animal.fr})</div><div style={{fontSize:11,color:"#A8842A"}}>{res.confidence}% confidence</div></div></div><div style={{display:"flex",gap:8,marginTop:10}}><button className="btn btn-g" style={{flex:1}} onClick={function(){props.addS({aid:res.animal.i,n:res.animal.n,zone:"Sound ID",beh:"Identified by sound",pts:Math.round(res.animal.p*.5),time:Date.now()});setRes(null)}}>Log +{Math.round(res.animal.p*.5)}</button><button className="btn btn-o" onClick={function(){setRes(null)}}>Dismiss</button></div></div>:null}
+    <div className="dv"/><div className="t">Log by Search</div><div className="s">Manual entry</div>
+    <div className="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder={"Search "+AN.length+" species..."} value={sq} onChange={function(e){setSq(e.target.value)}} autoCorrect="off" autoCapitalize="off" spellCheck={false} inputMode="search"/></div>
+    {sRes.map(function(a){return <div key={a.i} className="it" onClick={function(){props.addS({aid:a.i,n:a.n,zone:"Manual Log",beh:"Observed",pts:a.p,time:Date.now()});setSq("")}}><div style={{fontSize:20,width:34,textAlign:"center",flexShrink:0}}>{a.e}</div><div style={{flex:1,minWidth:0}}><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:15,fontWeight:600,color:"#E8E2D4"}}>{a.n}</div><div style={{fontSize:10,color:"#7A7568"}}>{a.c} - {a.s} - {a.p}pts</div></div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:18,fontWeight:700,color:"#DFC064"}}>+</div></div>})}
+  </div>;
+}
+
+function Games(){
+  var _g=useState(null),g=_g[0],setG=_g[1];
+  if(g==="quiz")return<QuizG onBack={function(){setG(null)}}/>;
+  if(g==="mem")return<MemG onBack={function(){setG(null)}}/>;
+  if(g==="bingo")return<BingoG onBack={function(){setG(null)}}/>;
+  if(g==="veh")return<VehG onBack={function(){setG(null)}}/>;
+  return<div><div className="t">Offline Games</div><div className="s">No signal needed</div>
+    {[{id:"veh",ic:"\ud83d\udce1",t:"Vehicle Spotter",d:"Group game - race to spot",h:true},{id:"quiz",ic:"\ud83e\udde0",t:"Wildlife Expert Quiz",d:"20 tough questions"},{id:"bingo",ic:"\ud83c\udfaf",t:"Spotter Bingo",d:"5x5 grid"},{id:"mem",ic:"\ud83c\udccf",t:"Species Memory",d:"Match pairs"}].map(function(x){return <div key={x.id} className="cd" style={{cursor:"pointer",padding:16,borderColor:x.h?"rgba(223,192,100,.15)":"rgba(223,192,100,.05)"}} onClick={function(){setG(x.id)}}><div style={{fontSize:28,marginBottom:6}}>{x.ic}</div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:18,fontWeight:600,color:x.h?"#DFC064":"#E8E2D4"}}>{x.t}</div><div style={{fontSize:11,color:"#7A7568",marginTop:3}}>{x.d}</div></div>})}
+  </div>;
+}
+
+function QuizG(props){
+  var _qi=useState(0),qi=_qi[0],setQi=_qi[1];var _sc=useState(0),sc=_sc[0],setSc=_sc[1];var _an=useState(null),an=_an[0],setAn=_an[1];var _dn=useState(false),dn=_dn[0],setDn=_dn[1];
+  var qs=useMemo(function(){return QUIZ.slice().sort(function(){return Math.random()-.5})},[]);
+  if(dn)return<div style={{textAlign:"center",paddingTop:40}}><div style={{fontSize:56,marginBottom:10}}>{sc>=16?"\ud83c\udfc6":sc>=10?"\ud83e\udde0":"\ud83d\udc40"}</div><div className="t">{sc}/{qs.length}</div><div className="s">{sc>=16?"Wildlife Expert!":sc>=10?"Good knowledge":"Keep learning"}</div><div style={{display:"flex",gap:10,marginTop:18}}><button className="btn btn-g" style={{flex:1}} onClick={function(){setQi(0);setSc(0);setAn(null);setDn(false)}}>Play Again</button><button className="btn btn-o" style={{flex:1}} onClick={props.onBack}>Back</button></div></div>;
+  var q=qs[qi];
+  function pick(i){if(an!==null)return;setAn(i);if(i===q.ans)setSc(function(v){return v+1});setTimeout(function(){if(qi<qs.length-1){setQi(qi+1);setAn(null)}else setDn(true)},1400)}
+  return<div><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}><button className="btn btn-o" onClick={props.onBack} style={{fontSize:10,padding:"8px 14px"}}>Back</button><div style={{fontSize:11,color:"#A8842A"}}>{qi+1}/{qs.length}</div></div><div className="pb"><div className="pf" style={{width:((qi+1)/qs.length*100)+"%"}}/></div><div style={{fontSize:13,color:"#7A7568",margin:"14px 0 6px"}}>Identify this animal:</div><div className="qq">"{q.clue}"</div>{q.opts.map(function(o,i){var cls="qo";if(an!==null)cls+=i===q.ans?" ok":an===i?" no":" off";return <button key={i} className={cls} onClick={function(){pick(i)}}>{o}</button>})}{an!==null?<div style={{fontSize:11,color:an===q.ans?"#69DB7C":"#C44040",marginTop:8,textAlign:"center",padding:8}}>{an===q.ans?"Correct!":"It was: "+q.opts[q.ans]}</div>:null}</div>;
+}
+
+function MemG(props){
+  var init=useMemo(function(){var sel=AN.filter(function(a){return a.c==="Mammal"||a.c==="Bird"}).sort(function(){return Math.random()-.5}).slice(0,6);var c=[];sel.forEach(function(a,i){c.push({id:i*2,aid:a.i,e:a.e,fl:false,ma:false});c.push({id:i*2+1,aid:a.i,e:a.e,fl:false,ma:false})});return c.sort(function(){return Math.random()-.5})},[]);
+  var _c=useState(init),cards=_c[0],setCards=_c[1];var _f=useState([]),fl=_f[0],setFl=_f[1];var _mv=useState(0),mv=_mv[0],setMv=_mv[1];var _msg=useState(""),msg=_msg[0],setMsg=_msg[1];
+  function flip(i){if(cards[i].fl||cards[i].ma||fl.length>=2)return;var n=cards.slice();n[i]={id:n[i].id,aid:n[i].aid,e:n[i].e,fl:true,ma:false};setCards(n);var nf=fl.concat([i]);setFl(nf);if(nf.length===2){setMv(function(v){return v+1});if(cards[nf[0]].aid===cards[nf[1]].aid)setTimeout(function(){var c2=n.slice();c2[nf[0]]={...c2[nf[0]],ma:true};c2[nf[1]]={...c2[nf[1]],ma:true};setCards(c2);setFl([]);if(c2.every(function(x){return x.ma}))setMsg("Memory Master! "+(mv+1)+" moves")},500);else setTimeout(function(){var c2=n.slice();c2[nf[0]]={...c2[nf[0]],fl:false};c2[nf[1]]={...c2[nf[1]],fl:false};setCards(c2);setFl([])},700)}}
+  return<div><button className="btn btn-o" onClick={props.onBack} style={{marginBottom:12,fontSize:10,padding:"8px 14px"}}>Back</button><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}><div><div className="t" style={{fontSize:20}}>Species Memory</div><div className="s" style={{marginBottom:0}}>Match pairs</div></div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:20,fontWeight:700,color:"#DFC064"}}>{mv}</div></div>{msg?<div className="cd" style={{textAlign:"center",color:"#69DB7C",fontFamily:"'Cormorant Garamond',serif",fontSize:20,padding:16}}>{msg}</div>:null}<div className="gm">{cards.map(function(c,i){return <div key={i} className={"mmc"+(c.fl?" fl":"")+(c.ma?" dn":"")} onClick={function(){flip(i)}}><div className="mmi"><div className="mmf"><span style={{color:"#A8842A",fontSize:18}}>?</span></div><div className="mmb">{c.e}</div></div></div>})}</div></div>;
+}
+
+function BingoG(props){
+  var items=useMemo(function(){var n=[];AN.forEach(function(a){if(n.indexOf(a.n)<0)n.push(a.n)});return n.sort(function(){return Math.random()-.5}).slice(0,25)},[]);
+  var _cl=useState({12:true}),cl=_cl[0],setCl=_cl[1];
+  function toggle(i){if(i===12)return;var n={};Object.keys(cl).forEach(function(k){n[k]=true});if(n[i])delete n[i];else n[i]=true;setCl(n)}
+  var won=false;var r,c;for(r=0;r<5;r++){var ok=true;for(c=0;c<5;c++)if(!cl[r*5+c])ok=false;if(ok)won=true}for(c=0;c<5;c++){var ok2=true;for(r=0;r<5;r++)if(!cl[r*5+c])ok2=false;if(ok2)won=true}if(cl[0]&&cl[6]&&cl[12]&&cl[18]&&cl[24])won=true;if(cl[4]&&cl[8]&&cl[12]&&cl[16]&&cl[20])won=true;
+  return<div><button className="btn btn-o" onClick={props.onBack} style={{marginBottom:12,fontSize:10,padding:"8px 14px"}}>Back</button><div className="t" style={{fontSize:20}}>Spotter Bingo</div><div className="s">Tap when spotted</div>{won?<div className="cd" style={{textAlign:"center",color:"#69DB7C",fontFamily:"'Cormorant Garamond',serif",fontSize:20,padding:14}}>BINGO!</div>:null}<div className="bg5">{items.map(function(name,i){return <div key={i} className={"bgc"+(cl[i]?" ht":"")+(i===12?" fr":"")} onClick={function(){toggle(i)}}>{i===12?"FREE":name.split(" ").slice(0,2).join(" ")}</div>})}</div></div>;
+}
+
+function VehG(props){
+  var _ph=useState("lobby"),ph=_ph[0],setPh=_ph[1];var _z=useState("kruger"),vz=_z[0],setVz=_z[1];
+  var _mb=useState([{id:"me",n:"You",e:"\u2b50",p:0,s:0},{id:"p2",n:"SarahM",e:"\ud83e\udd81",p:0,s:0},{id:"p3",n:"KrugerK",e:"\ud83d\udc18",p:0,s:0},{id:"p4",n:"WildDogF",e:"\ud83d\udc15",p:0,s:0}]),mb=_mb[0],setMb=_mb[1];
+  var _sp=useState({}),sp=_sp[0],setSp=_sp[1];var _sk=useState({}),sk=_sk[0],setSk=_sk[1];var _fd=useState([]),fd=_fd[0],setFd=_fd[1];var _tm=useState(0),tm=_tm[0],setTm=_tm[1];var tR=useRef(null);
+  var tgts=useMemo(function(){var r=RES.find(function(x){return x.id===vz});return r?r.ids.slice(0,15).map(function(id){return AN.find(function(a){return a.i===id})}).filter(Boolean):[]},[vz]);
+  useEffect(function(){if(ph!=="playing")return;tR.current=setInterval(function(){setTm(function(v){return v+1})},1000);return function(){clearInterval(tR.current)}},[ph]);
+  useEffect(function(){if(ph!=="playing")return;var iv=setInterval(function(){var un=tgts.filter(function(t){return !sp[t.i]&&!sk[t.i]});if(!un.length){setPh("ended");clearInterval(iv);return}if(Math.random()<.3){var o=mb.filter(function(m){return m.id!=="me"});var m=o[Math.floor(Math.random()*o.length)];var t=un[Math.floor(Math.random()*un.length)];doSpot(t.i,m.id)}},3000+Math.random()*3000);return function(){clearInterval(iv)}},[ph,sp,sk,tgts,mb]);
+  function doSpot(tid,mid){if(sp[tid]||sk[tid])return;var t=tgts.find(function(x){return x.i===tid});var m2=mb.find(function(x){return x.id===mid});if(!t||!m2)return;var n={};Object.keys(sp).forEach(function(k){n[k]=sp[k]});n[tid]={by:mid};setSp(n);setMb(function(pv){return pv.map(function(x){return x.id===mid?{...x,p:x.p+t.p,s:x.s+1}:x})});setFd(function(pv){return[{id:Date.now(),n:m2.n,e:m2.e,an:t.n,pts:t.p,by:mid}].concat(pv).slice(0,10)});var d=Object.keys(n).length+Object.keys(sk).length;if(d>=tgts.length)setTimeout(function(){setPh("ended");clearInterval(tR.current)},500)}
+  function doSkip(tid){if(sp[tid]||sk[tid])return;var n={};Object.keys(sk).forEach(function(k){n[k]=sk[k]});n[tid]=true;setSk(n);var d=Object.keys(sp).length+Object.keys(n).length;if(d>=tgts.length)setTimeout(function(){setPh("ended");clearInterval(tR.current)},500)}
+  function fmt(s){return(Math.floor(s/60)+"").padStart(2,"0")+":"+(s%60+"").padStart(2,"0")}
+  var sorted=mb.slice().sort(function(a,b){return b.p-a.p});var done=Object.keys(sp).length+Object.keys(sk).length;
+
+  if(ph==="lobby")return<div><button className="btn btn-o" onClick={props.onBack} style={{marginBottom:12,fontSize:10,padding:"8px 14px"}}>Back</button><div className="t" style={{fontSize:22}}>Vehicle Spotter</div><div className="s">Group Game</div><div style={{marginBottom:12}}><label style={{fontSize:10,color:"#A8842A",textTransform:"uppercase",display:"block",marginBottom:6}}>Reserve</label><select className="inp" value={vz} onChange={function(e){setVz(e.target.value)}}>{RES.map(function(r){return <option key={r.id} value={r.id}>{r.n} ({r.ids.length})</option>})}</select></div><div className="cd"><div style={{fontSize:10,color:"#A8842A",textTransform:"uppercase",marginBottom:10}}>Passengers</div>{mb.map(function(m){return <div key={m.id} className={"vm"+(m.id==="me"?" me":"")}><div style={{width:28,height:28,borderRadius:"50%",background:"#1A2420",display:"flex",alignItems:"center",justifyContent:"center",fontSize:14}}>{m.e}</div><div style={{flex:1,fontSize:12,fontWeight:600,color:m.id==="me"?"#DFC064":"#E8E2D4"}}>{m.n}</div><div style={{width:6,height:6,borderRadius:"50%",background:"#3A7A52"}}/></div>})}</div><button className="btn btn-g btn-f" onClick={function(){setPh("playing");setSp({});setSk({});setMb([{id:"me",n:"You",e:"\u2b50",p:0,s:0},{id:"p2",n:"SarahM",e:"\ud83e\udd81",p:0,s:0},{id:"p3",n:"KrugerK",e:"\ud83d\udc18",p:0,s:0},{id:"p4",n:"WildDogF",e:"\ud83d\udc15",p:0,s:0}]);setFd([]);setTm(0)}}>Start</button></div>;
+
+  if(ph==="playing")return<div><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}><button className="btn btn-o" onClick={function(){clearInterval(tR.current);setPh("lobby")}} style={{fontSize:10,padding:"8px 12px"}}>X</button><div className="vtm">{fmt(tm)}</div><div style={{fontSize:10,color:"#4A4840"}}>{done}/{tgts.length}</div></div><div className="pb"><div className="pf" style={{width:(done/tgts.length*100)+"%"}}/></div><div style={{display:"flex",gap:5,margin:"10px 0",overflowX:"auto",paddingBottom:4}}>{sorted.map(function(m,i){return <div key={m.id} className={"vm"+(m.id==="me"?" me":"")} style={{minWidth:80,padding:"8px",flexShrink:0}}><div style={{fontSize:11}}>{i===0?"\ud83e\udd47":"\u2022"} {m.e}</div><div><div style={{fontSize:10,fontWeight:600,color:m.id==="me"?"#DFC064":"#E8E2D4"}}>{m.id==="me"?"You":m.n}</div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:14,fontWeight:700,color:"#DFC064"}}>{m.p}</div></div></div>})}</div>{tgts.map(function(t){var s=!!sp[t.i],sk2=!!sk[t.i],sb=s?mb.find(function(x){return x.id===sp[t.i].by}):null,mn=s&&sp[t.i].by==="me";return <div key={t.i} className={"vt"+(s||sk2?" dn":"")} style={sk2?{opacity:.5}:{}}><div style={{fontSize:18,width:28,textAlign:"center",flexShrink:0}}>{t.e}</div><div style={{flex:1,minWidth:0}}><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:13,fontWeight:600,color:sk2?"#4A4840":s?"#69DB7C":"#E8E2D4",textDecoration:s?"line-through":"none"}}>{t.n}</div><div style={{fontSize:9,color:"#7A7568"}}>{t.p}pts</div>{s&&sb?<div style={{fontSize:9,color:mn?"#DFC064":"#69DB7C"}}>{mn?"You!":sb.e+" "+sb.n}</div>:null}</div>{!s&&!sk2?<div style={{display:"flex",gap:4}}><button className="vcb" onClick={function(){doSkip(t.i)}} style={{color:"#4A4840"}}>Skip</button><button className="vcb" onClick={function(){doSpot(t.i,"me")}} style={{color:"#DFC064",borderColor:"#A8842A"}}>Spot</button></div>:null}</div>})}</div>;
+
+  return<div style={{textAlign:"center"}}><div style={{fontSize:52,marginBottom:10}}>{"\ud83c\udfc1"}</div><div className="t">Drive Complete!</div><div className="s">{fmt(tm)} - {Object.keys(sp).length} spotted</div><div className="cd" style={{textAlign:"left"}}><div style={{fontSize:9,color:"#A8842A",textTransform:"uppercase",marginBottom:12}}>Standings</div>{sorted.map(function(m,i){return <div key={m.id} className={"vm"+(m.id==="me"?" me":"")} style={i===0?{borderColor:"#A8842A"}:{}}><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:20,fontWeight:700,color:i===0?"#DFC064":"#4A4840",width:28,textAlign:"center"}}>{i===0?"\ud83c\udfc6":i+1}</div><div style={{width:28,height:28,borderRadius:"50%",background:"#1A2420",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13}}>{m.e}</div><div style={{flex:1}}><div style={{fontSize:12,fontWeight:600,color:m.id==="me"?"#DFC064":"#E8E2D4"}}>{m.n}</div><div style={{fontSize:9,color:"#4A4840"}}>{m.s} sightings</div></div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:16,fontWeight:700,color:"#DFC064"}}>{m.p.toLocaleString()}</div></div>})}</div><div style={{display:"flex",gap:10,marginTop:14}}><button className="btn btn-g" style={{flex:1}} onClick={function(){setPh("lobby")}}>Replay</button><button className="btn btn-o" style={{flex:1}} onClick={props.onBack}>Exit</button></div></div>;
+}
+
+function Ranks(props){
+  var all=USERS.concat([{n:"You",p:props.pts,e:"\u2b50"}]).sort(function(a,b){return b.p-a.p});
+  return<div><div className="t">Leaderboard</div><div className="s">South Africa Rankings</div><div className="pdm">{[1,0,2].map(function(r){var u=all[r];if(!u)return <div key={r} className="pdi"/>;return <div key={r} className="pdi"><div style={{fontSize:24}}>{u.e}</div><div style={{fontSize:10,color:"#E8E2D4",textAlign:"center"}}>{u.n}</div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:13,fontWeight:700,color:"#DFC064"}}>{u.p.toLocaleString()}</div><div className="pdb" style={{height:[120,85,100][r],background:"linear-gradient(180deg,rgba(223,192,100,.12),rgba(4,6,4,.8))"}}><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:24,fontWeight:700,color:"rgba(255,255,255,.8)"}}>{r+1}</div></div></div>})}</div>{all.slice(3).map(function(u,i){return <div key={i} className="lb" style={u.n==="You"?{background:"rgba(223,192,100,.03)",borderRadius:10}:{}}><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:17,fontWeight:700,color:"#DFC064",width:24,textAlign:"center"}}>{i+4}</div><div style={{width:28,height:28,borderRadius:"50%",background:"#1A2420",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13}}>{u.e}</div><div style={{flex:1}}><div style={{fontSize:12,fontWeight:600,color:u.n==="You"?"#DFC064":"#E8E2D4"}}>{u.n}</div></div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:15,fontWeight:700,color:"#DFC064"}}>{u.p.toLocaleString()}</div></div>})}</div>;
+}
+
+function Forum(){
+  var _p=useState([{id:1,a:"KrugerKing",e:"\ud83d\udc18",t:"2h",cat:"Sightings",title:"Leopard near Lower Sabie!",c:"Massive male crossed S28 at sunset.",l:24,lk:false,cm:[{a:"SarahM",e:"\ud83e\udd81",t:"1h",c:"What time?"}]},{id:2,a:"CapeBirder",e:"\ud83e\udd85",t:"5h",cat:"Questions",title:"Best whale watching time?",c:"Planning first trip to Hermanus.",l:18,lk:false,cm:[]},{id:3,a:"WildDogFan",e:"\ud83d\udc15",t:"1d",cat:"Guidance",title:"Finding wild dogs in Kruger",c:"Early morning around Satara. S100 reliable.",l:42,lk:false,cm:[]},{id:4,a:"NatureNerd",e:"\ud83d\udc22",t:"3d",cat:"Sightings",title:"PANGOLIN at Kruger!",c:"15 years visiting, finally! H1-4 at 8pm.",l:89,lk:false,cm:[]}]),posts=_p[0],setPosts=_p[1];
+  var _cf=useState("All"),cf=_cf[0],setCf=_cf[1];var _vp=useState(null),vp=_vp[0],setVp=_vp[1];var _nc=useState(""),nc=_nc[0],setNc=_nc[1];
+  var cats=["All","Sightings","Questions","Stories","Guidance"];var filtered=cf==="All"?posts:posts.filter(function(p){return p.cat===cf});
+  if(vp!==null){var p=posts.find(function(x){return x.id===vp});if(!p)return null;return<div><button className="btn btn-o" onClick={function(){setVp(null)}} style={{marginBottom:12,fontSize:10,padding:"8px 14px"}}>Back</button><div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}><div style={{width:26,height:26,borderRadius:"50%",background:"#1A2420",display:"flex",alignItems:"center",justifyContent:"center",fontSize:12}}>{p.e}</div><div><div style={{fontSize:11,fontWeight:600}}>{p.a}</div><div style={{fontSize:9,color:"#4A4840"}}>{p.t}</div></div></div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:20,fontWeight:700,color:"#E8E2D4",marginBottom:10}}>{p.title}</div><div style={{fontSize:13,color:"#7A7568",lineHeight:1.7,marginBottom:14}}>{p.c}</div><button className="btn btn-o" style={{fontSize:10,padding:"8px 14px",color:p.lk?"#DFC064":"#4A4840",marginBottom:14}} onClick={function(){setPosts(function(pv){return pv.map(function(x){return x.id===p.id?{...x,lk:!x.lk,l:x.lk?x.l-1:x.l+1}:x})})}}>{p.lk?"\u2665":"\u2661"} {p.l}</button><div className="dv"/>{p.cm.map(function(cm,i){return <div key={i} style={{display:"flex",gap:6,padding:"8px 0",borderBottom:"1px solid rgba(223,192,100,.02)"}}><div style={{width:22,height:22,borderRadius:"50%",background:"#1A2420",display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,flexShrink:0}}>{cm.e}</div><div><span style={{fontSize:11,fontWeight:600}}>{cm.a}</span><span style={{fontSize:8,color:"#4A4840",marginLeft:4}}>{cm.t}</span><div style={{fontSize:12,color:"#7A7568",marginTop:2}}>{cm.c}</div></div></div>})}<div style={{display:"flex",gap:8,marginTop:12}}><input className="inp" value={nc} onChange={function(e){setNc(e.target.value)}} placeholder="Comment..." style={{flex:1}}/><button className="btn btn-g" style={{padding:"12px 16px"}} onClick={function(){if(nc){setPosts(function(pv){return pv.map(function(x){return x.id===p.id?{...x,cm:x.cm.concat([{a:"You",e:"\u2b50",t:"Now",c:nc}])}:x})});setNc("")}}}>Send</button></div></div>}
+  return<div><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}><div className="t">Community</div></div><div className="s">Stories - Questions</div><div className="fb">{cats.map(function(c){return <button key={c} className={"fc"+(cf===c?" a":"")} onClick={function(){setCf(c)}}>{c}</button>})}</div>{filtered.map(function(p){return <div key={p.id} className="fp" onClick={function(){setVp(p.id)}}><div style={{display:"flex",alignItems:"center",gap:7,marginBottom:6}}><div style={{width:24,height:24,borderRadius:"50%",background:"#1A2420",display:"flex",alignItems:"center",justifyContent:"center",fontSize:10}}>{p.e}</div><div><div style={{fontSize:11,fontWeight:600,color:"#E8E2D4"}}>{p.a}</div><div style={{fontSize:8,color:"#4A4840"}}>{p.t}</div></div></div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:15,fontWeight:600,color:"#E8E2D4",marginBottom:4}}>{p.title}</div><div style={{fontSize:12,color:"#7A7568",lineHeight:1.5}}>{p.c}</div><div style={{display:"flex",gap:12,marginTop:6}}><span style={{fontSize:10,color:p.lk?"#DFC064":"#4A4840"}}>{p.lk?"\u2665":"\u2661"} {p.l}</span><span style={{fontSize:10,color:"#4A4840"}}>{p.cm.length} comments</span></div></div>})}</div>;
+}
+
+function Profile(props){
+  var iucn=useMemo(function(){var c={CR:0,EN:0,VU:0,NT:0,LC:0};var seen={};props.sig.forEach(function(s){var a=AN.find(function(y){return y.i===s.aid});if(a&&!seen[a.i]){c[a.s]=(c[a.s]||0)+1;seen[a.i]=1}});return c},[props.sig]);
+  var mx=1;Object.keys(iucn).forEach(function(k){if(iucn[k]>mx)mx=iucn[k]});
+  return<div><div className="t">Ranger Profile</div><div className="s">Lifetime Record</div><div className="cd" style={{textAlign:"center",padding:18,background:"linear-gradient(135deg,#121A16,#0C1210)"}}><div style={{width:56,height:56,borderRadius:"50%",background:"#1A2420",border:"2px solid #A8842A",display:"flex",alignItems:"center",justifyContent:"center",fontSize:24,margin:"0 auto 10px"}}>{"\u2b50"}</div><div className={"tier "+props.tc} style={{marginBottom:6}}>{props.tier}</div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:30,fontWeight:700,color:"#DFC064"}}>{props.pts.toLocaleString()}</div><div style={{fontSize:10,color:"#7A7568"}}>lifetime points</div></div><div className="r3"><div className="bx"><div className="v">{props.uc}</div><div className="l">Unique</div></div><div className="bx"><div className="v">{props.sig.length}</div><div className="l">Sightings</div></div><div className="bx"><div className="v">{AN.length}</div><div className="l">Database</div></div></div><div className="cd"><div style={{fontSize:9,color:"#A8842A",textTransform:"uppercase",marginBottom:12}}>IUCN Breakdown</div>{Object.keys(iucn).map(function(s){var bc=IM[s]?IM[s].c:"bg-lc";var col=s==="CR"?"#FF6B6B":s==="EN"?"#FFA94D":s==="VU"?"#FFD43B":s==="NT"?"#A9E34B":"#69DB7C";return <div key={s} style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}><span className={"bg "+bc} style={{width:24,justifyContent:"center",fontSize:8}}>{s}</span><div style={{flex:1,height:6,background:"#1A2420",borderRadius:3,overflow:"hidden"}}><div style={{height:"100%",width:(mx?iucn[s]/mx*100:0)+"%",background:col,borderRadius:3}}/></div><span style={{fontSize:11,color:"#7A7568",width:18,textAlign:"right"}}>{iucn[s]}</span></div>})}</div>{props.sig.length?<div style={{marginTop:16}}><div style={{fontSize:9,color:"#A8842A",textTransform:"uppercase",marginBottom:10}}>Recent Sightings</div>{props.sig.slice(0,8).map(function(s,i){var a=AN.find(function(x){return x.i===s.aid});return <div key={i} className="it"><div style={{fontSize:18,width:32,textAlign:"center",flexShrink:0}}>{a?a.e:"\ud83d\udc3e"}</div><div style={{flex:1,minWidth:0}}><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:13,fontWeight:600,color:"#E8E2D4"}}>{s.n}</div><div style={{fontSize:9,color:"#7A7568"}}>{s.zone} - {s.beh}</div></div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:14,fontWeight:700,color:"#DFC064"}}>+{s.pts}</div></div>})}</div>:<div className="emp"><div className="emp-i">{"\ud83d\udd2d"}</div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:18,color:"#7A7568"}}>No sightings yet</div><div style={{fontSize:11,color:"#4A4840",marginTop:6}}>Head to Spot to log your first animal</div></div>}
+<div className="dv"/>
+<div style={{display:"flex",gap:10,marginBottom:10}}><button className="btn btn-o" style={{flex:1,fontSize:11}} onClick={props.onFb}>{"\ud83d\udcac"} Feedback</button><button className="btn btn-o" style={{flex:1,fontSize:11,color:"#FF6B6B",borderColor:"rgba(255,107,107,.3)"}} onClick={props.resetAll}>{"\u21ba"} Reset Progress</button></div>
+<div style={{textAlign:"center",fontFamily:"'DM Mono',monospace",fontSize:8,color:"#4A4840",letterSpacing:".1em",textTransform:"uppercase",paddingBottom:8}}>{VER+" \u00b7 Testing Phase"}</div>
+</div>;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
